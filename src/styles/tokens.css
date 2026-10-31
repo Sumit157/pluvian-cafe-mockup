@@ -21,6 +21,9 @@
      10% sage/moss · 5% cocoa/clay.                              */
   --color-forest: #263b35; /* primary brand, primary buttons */
   --color-forest-deep: #1c2d28; /* dark sections, footer, hover */
+  --color-brand-green: #218161; /* logo + hero headline only
+       contrast: 4.52:1 on paper ✓ AA (headline/logo are large text
+       + graphics, 3:1 threshold) */
   --color-cream: #f4efe5; /* main page background */
   --color-paper: #fbf8f1; /* cards, alternate sections, header */
   --color-sage: #8c9a82; /* decorative accents, borders (never text) */

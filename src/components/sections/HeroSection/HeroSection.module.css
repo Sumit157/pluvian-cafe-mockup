@@ -30,6 +30,7 @@
 }
 
 .title {
+  color: var(--color-brand-green);
   font-size: var(--text-3xl);
   letter-spacing: -0.02em;
 }
