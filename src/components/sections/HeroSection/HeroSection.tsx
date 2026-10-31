@@ -60,9 +60,6 @@ export function HeroSection() {
               decoding="async"
             />
           </div>
-          <figcaption className={styles.caption}>
-            A morning table — from the owner&apos;s Google Maps gallery
-          </figcaption>
         </figure>
       </div>
     </section>
