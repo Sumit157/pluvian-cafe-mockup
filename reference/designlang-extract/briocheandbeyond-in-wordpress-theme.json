@@ -1,0 +1,193 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "primary",
+          "color": "#ffc93c",
+          "name": "Primary"
+        },
+        {
+          "slug": "secondary",
+          "color": "#e43130",
+          "name": "Secondary"
+        },
+        {
+          "slug": "accent",
+          "color": "#7a1512",
+          "name": "Accent"
+        },
+        {
+          "slug": "neutral-1",
+          "color": "#000000",
+          "name": "Neutral 1"
+        },
+        {
+          "slug": "neutral-2",
+          "color": "#262422",
+          "name": "Neutral 2"
+        },
+        {
+          "slug": "bg-fff7ee",
+          "color": "#fff7ee",
+          "name": "Background #fff7ee"
+        },
+        {
+          "slug": "bg-e43130",
+          "color": "#e43130",
+          "name": "Background #e43130"
+        },
+        {
+          "slug": "bg-b4211f",
+          "color": "#b4211f",
+          "name": "Background #b4211f"
+        }
+      ],
+      "gradients": [
+        {
+          "slug": "gradient-1",
+          "gradient": "linear-gradient(rgb(255, 228, 138), rgb(255, 201, 60))",
+          "name": "Gradient 1"
+        },
+        {
+          "slug": "gradient-2",
+          "gradient": "radial-gradient(circle at 18px 0px, rgb(180, 33, 31) 17.5px, rgba(0, 0, 0, 0) 18.5px)",
+          "name": "Gradient 2"
+        },
+        {
+          "slug": "gradient-3",
+          "gradient": "radial-gradient(rgba(255, 255, 255, 0.05) 1px, rgba(0, 0, 0, 0) 1.5px)",
+          "name": "Gradient 3"
+        },
+        {
+          "slug": "gradient-4",
+          "gradient": "radial-gradient(rgba(255, 255, 255, 0.03) 1px, rgba(0, 0, 0, 0) 1.5px)",
+          "name": "Gradient 4"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Poppins",
+          "slug": "poppins",
+          "name": "Poppins"
+        },
+        {
+          "fontFamily": "Bricolage Grotesque",
+          "slug": "bricolage-grotesque",
+          "name": "Bricolage Grotesque"
+        },
+        {
+          "fontFamily": "Gochi Hand",
+          "slug": "gochi-hand",
+          "name": "Gochi Hand"
+        }
+      ],
+      "fontSizes": [
+        {
+          "size": "94.72px",
+          "slug": "size-94.72",
+          "name": "94.72px"
+        },
+        {
+          "size": "69.12px",
+          "slug": "size-69.12",
+          "name": "69.12px"
+        },
+        {
+          "size": "46.4px",
+          "slug": "size-46.4",
+          "name": "46.4px"
+        },
+        {
+          "size": "41.6px",
+          "slug": "size-41.6",
+          "name": "41.6px"
+        },
+        {
+          "size": "30.4px",
+          "slug": "size-30.4",
+          "name": "30.4px"
+        },
+        {
+          "size": "29.0304px",
+          "slug": "size-29.0304",
+          "name": "29.0304px"
+        },
+        {
+          "size": "24px",
+          "slug": "size-24",
+          "name": "24px"
+        },
+        {
+          "size": "21.6px",
+          "slug": "size-21.6",
+          "name": "21.6px"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "size": "2px",
+          "slug": "spacing-2",
+          "name": "2px"
+        },
+        {
+          "size": "32px",
+          "slug": "spacing-32",
+          "name": "32px"
+        },
+        {
+          "size": "40px",
+          "slug": "spacing-40",
+          "name": "40px"
+        },
+        {
+          "size": "44px",
+          "slug": "spacing-44",
+          "name": "44px"
+        },
+        {
+          "size": "48px",
+          "slug": "spacing-48",
+          "name": "48px"
+        },
+        {
+          "size": "56px",
+          "slug": "spacing-56",
+          "name": "56px"
+        },
+        {
+          "size": "64px",
+          "slug": "spacing-64",
+          "name": "64px"
+        },
+        {
+          "size": "77px",
+          "slug": "spacing-77",
+          "name": "77px"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "1180px",
+      "wideSize": "1400px"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#fff7ee",
+      "text": "#000000"
+    },
+    "typography": {
+      "fontSize": "17.2px",
+      "lineHeight": "28.38px",
+      "fontFamily": "Poppins"
+    },
+    "spacing": {}
+  }
+}

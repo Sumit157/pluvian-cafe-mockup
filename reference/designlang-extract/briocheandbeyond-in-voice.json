@@ -1,0 +1,66 @@
+{
+  "tone": "friendly",
+  "pronoun": "you-only",
+  "headingStyle": "Sentence case",
+  "headingLengthClass": "balanced",
+  "ctaVerbs": [
+    {
+      "value": "see",
+      "count": 4
+    },
+    {
+      "value": "get",
+      "count": 3
+    },
+    {
+      "value": "all",
+      "count": 1
+    },
+    {
+      "value": "copy",
+      "count": 1
+    }
+  ],
+  "buttonPatterns": [
+    {
+      "value": "get directions",
+      "count": 3
+    },
+    {
+      "value": "see the menu",
+      "count": 2
+    },
+    {
+      "value": "see all 15 burgers",
+      "count": 1
+    },
+    {
+      "value": "all about boom boom shrimp",
+      "count": 1
+    },
+    {
+      "value": "see every dish and price",
+      "count": 1
+    },
+    {
+      "value": "copy address",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "Pune’s big brioche burger joint.",
+    "Six layers. One very big bite.",
+    "What to order on your first visit",
+    "Brioche burgers",
+    "Loaded hot dogs",
+    "Pune’s big brioche burger joint.",
+    "Six layers. One very big bite.",
+    "What to order on your first visit",
+    "Brioche burgers",
+    "Loaded hot dogs"
+  ],
+  "stats": {
+    "buttons": 9,
+    "headings": 20
+  }
+}

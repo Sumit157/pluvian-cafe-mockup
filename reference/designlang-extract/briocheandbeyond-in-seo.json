@@ -1,0 +1,68 @@
+{
+  "openGraph": {
+    "type": "website",
+    "site_name": "Brioche & Beyond",
+    "locale": "en_IN",
+    "title": "Brioche & Beyond, Kothrud | Best Burgers in Pune",
+    "description": "Big brioche burgers from ₹159, Nashville hot chicken, wings and Boom Boom Shrimp at Brioche & Beyond, Kothrud, Pune. Open Tuesday to Sunday, 11 am to 11 pm.",
+    "url": "https://briocheandbeyond.in/",
+    "image": "https://briocheandbeyond.in/assets/img/og-default.jpg",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Brioche & Beyond burger joint in Kothrud, Pune"
+  },
+  "twitter": {
+    "card": "summary_large_image"
+  },
+  "description": "Big brioche burgers from ₹159, Nashville hot chicken, wings and Boom Boom Shrimp at Brioche & Beyond, Kothrud, Pune. Open Tuesday to Sunday, 11 am to 11 pm.",
+  "canonical": null,
+  "themeColor": "#E43130",
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://briocheandbeyond.in/favicon.svg",
+      "sizes": "",
+      "type": "image/svg+xml"
+    },
+    {
+      "rel": "icon",
+      "href": "https://briocheandbeyond.in/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://briocheandbeyond.in/apple-touch-icon.png",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": "https://briocheandbeyond.in/site.webmanifest",
+  "structuredData": [
+    {
+      "type": "Restaurant",
+      "name": "Brioche & Beyond",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"Restaurant\",\"@id\":\"https://briocheandbeyond.in/#restaurant\",\"name\":\"Brioche & Beyond\",\"url\":\"https://briocheandbeyond.in/\",\"alternateName\":[\"Brioche and Beyond\",\"B&B Kothrud\",\"The Liberty Grill\"],\"description\":\"Burger diner and café in Kothrud, Pune serving brioche burgers, Nashville hot chicken, wings, Boom Boom Shrimp, hot dogs, coffee and desserts.\",\"im"
+    },
+    {
+      "type": "WebSite",
+      "name": "Brioche & Beyond",
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://briocheandbeyond.in/#website\",\"name\":\"Brioche & Beyond\",\"url\":\"https://briocheandbeyond.in/\",\"alternateName\":[\"Brioche and Beyond\",\"B&B Kothrud\"],\"inLanguage\":\"en-IN\",\"publisher\":{\"@id\":\"https://briocheandbeyond.in/#restaurant\"}}"
+    },
+    {
+      "type": "FAQPage",
+      "name": null,
+      "sample": "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Where is Brioche & Beyond in Pune?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We’re at Shop No. 2, 3 & 4, Welworth Society, Kai. Pu. Bha. Bhave Marg, Gujarat Colony, Kothrud, Pune 411038, in Gujarat Colony, Kothrud. Look for the red shopfront and the yellow lightbox sign.\"}},{\"@type\":\"Question\",\"name\":\"Wh"
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": true
+  }
+}

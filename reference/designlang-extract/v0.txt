@@ -1,0 +1,28 @@
+Build a landing page with this exact visual language.
+COLORS:
+  #fbdec4
+  #2b0e0c
+  #000000
+  #6a3b34
+  #fff7ee
+  #ffc93c
+  #e43130
+  #7a1512
+  #1e8e3e
+  #b4211f
+  #262422
+  #b9844f
+FONTS: [object Object], [object Object], [object Object]
+SPACING: 2, 32, 40, 44, 48, 56, 64, 77
+RADIUS: 4, 8, 14, 18, 24, 28
+SHADOWS: rgba(30, 142, 62, 0.25) 0px 0px 0px 3px | rgb(43, 14, 12) 0px 0px 0px 2.5px | rgb(43, 14, 12) 0px 4px 0px 0px
+MATERIAL LANGUAGE: material-you
+VOICE: Tone: friendly · Headings: Sentence case · CTA verbs: [object Object], [object Object], [object Object], [object Object]
+SECTIONS (in order):
+- hero — heading: "Pune’s big brioche burger joint."
+- hero — heading: "Six layers. One very big bite."
+- hero — heading: "Boom Boom Shrimp, for the prawn people."
+- hero — heading: "Steel trays, red paper, serious crunch."
+- hero — heading: "Come hungry."
+- footer — heading: "FIND US"
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

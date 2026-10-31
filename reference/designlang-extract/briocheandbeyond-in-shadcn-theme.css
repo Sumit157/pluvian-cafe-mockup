@@ -1,0 +1,19 @@
+/* shadcn/ui Theme — extracted from https://briocheandbeyond.in */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 32 100% 97%;
+    --foreground: 0 0% 0%;
+    --primary: 43 100% 62%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 77% 54%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 2 74% 27%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 30 6% 14%;
+    --muted-foreground: 0 0% 0%;
+    --border: 30 6% 14%;
+    --radius: 8px;
+  }
+}

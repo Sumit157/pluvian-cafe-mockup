@@ -1,0 +1,365 @@
+{
+  "pageIntent": {
+    "type": "landing",
+    "confidence": 0.51,
+    "path": "/",
+    "title": "Brioche & Beyond, Kothrud | Best Burgers in Pune",
+    "description": "Big brioche burgers from ₹159, Nashville hot chicken, wings and Boom Boom Shrimp at Brioche & Beyond, Kothrud, Pune. Open Tuesday to Sunday, 11 am to 11 pm.",
+    "signals": [
+      {
+        "kind": "dom",
+        "type": "pricing",
+        "weight": 0.6,
+        "detail": "currency+card-grid"
+      },
+      {
+        "kind": "dom",
+        "type": "blog-post",
+        "weight": 0.35,
+        "detail": "byline|min-read"
+      },
+      {
+        "kind": "url",
+        "type": "landing",
+        "weight": 0.45,
+        "detail": "root-path"
+      },
+      {
+        "kind": "shape",
+        "type": "landing",
+        "weight": 0.3,
+        "detail": "features+hero+footer"
+      }
+    ],
+    "alternates": [
+      {
+        "type": "pricing",
+        "score": 0.6
+      },
+      {
+        "type": "blog-post",
+        "score": 0.35
+      }
+    ],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 68
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 2,
+          "lede": "Menu\nBurgers\nBoom Boom Shrimp\nKothrud Café\nBlog\nGet directions"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 525.90625,
+          "y": 13,
+          "w": 688.09375,
+          "h": 42
+        },
+        "buttonCount": 1,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 1,
+          "lede": "Menu\nBurgers\nBoom Boom Shrimp\nKothrud Café\nBlog\nGet directions"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "main",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Pune’s big brioche burger joint.",
+        "bounds": {
+          "x": 0,
+          "y": 68,
+          "w": 1280,
+          "h": 10337.296875
+        },
+        "buttonCount": 8,
+        "cardCount": 10,
+        "slots": {
+          "heading": "Pune’s big brioche burger joint.",
+          "subheadings": [
+            "Six layers. One very big bite.",
+            "What to order on your first visit",
+            "Brioche burgers",
+            "Loaded hot dogs"
+          ],
+          "ctaCount": 8,
+          "lede": "Open now · Kothrud, till 11 pm\nPune’s big brioche burger joint."
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 3,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.85,
+        "heading": "Pune’s big brioche burger joint.",
+        "bounds": {
+          "x": 0,
+          "y": 68,
+          "w": 1280,
+          "h": 842.9375
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Pune’s big brioche burger joint.",
+          "ctaCount": 2,
+          "lede": "Open now · Kothrud, till 11 pm\nPune’s big brioche burger joint."
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Six layers. One very big bite.",
+        "bounds": {
+          "x": 0,
+          "y": 1021.09375,
+          "w": 1280,
+          "h": 2880
+        },
+        "buttonCount": 1,
+        "cardCount": 6,
+        "slots": {
+          "heading": "Six layers. One very big bite.",
+          "ctaCount": 1,
+          "lede": "HOW OUR BURGERS STACK UP"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 5,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "What to order on your first visit",
+        "bounds": {
+          "x": 0,
+          "y": 3901.09375,
+          "w": 1280,
+          "h": 1124.1875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "What to order on your first visit",
+          "subheadings": [
+            "Brioche burgers",
+            "Loaded hot dogs",
+            "Wings in five sauces"
+          ],
+          "lede": "START HERE"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 6,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Boom Boom Shrimp, for the prawn people.",
+        "bounds": {
+          "x": 0,
+          "y": 5025.28125,
+          "w": 1280,
+          "h": 708.453125
+        },
+        "buttonCount": 1,
+        "cardCount": 1,
+        "slots": {
+          "heading": "Boom Boom Shrimp, for the prawn people.",
+          "ctaCount": 1,
+          "lede": "₹349 a plate"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 7,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "WRITTEN ON THE BOARD BY OUR DOOR\nHappiness comes from good burger.",
+        "bounds": {
+          "x": 0,
+          "y": 5733.734375,
+          "w": 1280,
+          "h": 689.375
+        },
+        "buttonCount": 0,
+        "cardCount": 3,
+        "slots": {
+          "heading": "WRITTEN ON THE BOARD BY OUR DOOR\nHappiness comes from good burger.",
+          "lede": "WRITTEN ON THE BOARD BY OUR DOOR\nHappiness comes from good burger.\n₹159\ngets you a Mushroom Burger, our most affordable burger in Pune.\n13/15\nof our burgers cost less than ₹300. See the list.\n₹349\nfor the Nashville Chicken Stacker, built for very big appetites."
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 8,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Steel trays, red paper, serious crunch.",
+        "bounds": {
+          "x": 0,
+          "y": 6423.109375,
+          "w": 1280,
+          "h": 708.453125
+        },
+        "buttonCount": 1,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Steel trays, red paper, serious crunch.",
+          "ctaCount": 1,
+          "lede": "ON THE TABLE"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 9,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "A red diner in Gujarat Colony, Kothrud.",
+        "bounds": {
+          "x": 0,
+          "y": 7131.5625,
+          "w": 1280,
+          "h": 1379.515625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "A red diner in Gujarat Colony, Kothrud.",
+          "lede": "THE SPACE"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 10,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Come hungry.",
+        "bounds": {
+          "x": 0,
+          "y": 8511.078125,
+          "w": 1280,
+          "h": 861.03125
+        },
+        "buttonCount": 3,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Come hungry.",
+          "ctaCount": 3,
+          "lede": "VISIT BRIOCHE & BEYOND"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 11,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Questions people ask us",
+        "bounds": {
+          "x": 0,
+          "y": 9372.109375,
+          "w": 1280,
+          "h": 1033.1875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Questions people ask us",
+          "lede": "Questions people ask us\nWhere is Brioche & Beyond in Pune?"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 12,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": "FIND US",
+        "bounds": {
+          "x": 0,
+          "y": 10405.296875,
+          "w": 1280,
+          "h": 433.984375
+        },
+        "buttonCount": 0,
+        "cardCount": 6,
+        "slots": {
+          "heading": "FIND US",
+          "subheadings": [
+            "OPEN",
+            "EXPLORE"
+          ],
+          "lede": "Happiness comes from good burger."
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 2,
+      "content": 5,
+      "hero": 5,
+      "footer": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "content",
+      "hero",
+      "hero",
+      "content",
+      "hero",
+      "content",
+      "hero",
+      "content",
+      "hero",
+      "content",
+      "footer"
+    ]
+  }
+}

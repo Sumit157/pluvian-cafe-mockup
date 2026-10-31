@@ -1,0 +1,181 @@
+:root {
+  /* Colors — Primary */
+  --color-primary: #ffc93c;
+  --color-secondary: #e43130;
+  --color-accent: #7a1512;
+
+  /* Ramp — primary (base is 200) */
+  --color-primary-50: #fff2ab;
+  --color-primary-100: #ffe697;
+  --color-primary-200: #ffc93c;
+  --color-primary-300: #e7ba4c;
+  --color-primary-400: #c99700;
+  --color-primary-500: #ab7800;
+  --color-primary-600: #926200;
+  --color-primary-700: #784e00;
+  --color-primary-800: #643e00;
+  --color-primary-900: #523100;
+  --color-primary-950: #301900;
+
+  /* Ramp — secondary (base is 500) */
+  --color-secondary-50: #ffd4c7;
+  --color-secondary-100: #ffc4b6;
+  --color-secondary-200: #ffad9f;
+  --color-secondary-300: #ff8b7e;
+  --color-secondary-400: #ff5e55;
+  --color-secondary-500: #e43130;
+  --color-secondary-600: #c7181e;
+  --color-secondary-700: #a7000d;
+  --color-secondary-800: #8d0002;
+  --color-secondary-900: #750000;
+  --color-secondary-950: #470000;
+
+  /* Ramp — accent (base is 800) */
+  --color-accent-50: #ffe1d7;
+  --color-accent-100: #ffd4c9;
+  --color-accent-200: #ffc0b4;
+  --color-accent-300: #ffa396;
+  --color-accent-400: #e57e71;
+  --color-accent-500: #c65e53;
+  --color-accent-600: #aa4940;
+  --color-accent-700: #8d372f;
+  --color-accent-800: #7a1512;
+  --color-accent-900: #621f1a;
+  --color-accent-950: #3b0c09;
+
+  /* Ramp — neutral (base is 950) */
+  --color-neutral-50: #f7f5f3;
+  --color-neutral-100: #ebe9e8;
+  --color-neutral-200: #dbd9d7;
+  --color-neutral-300: #c2c0bd;
+  --color-neutral-400: #a29f9d;
+  --color-neutral-500: #84817f;
+  --color-neutral-600: #6e6c69;
+  --color-neutral-700: #585654;
+  --color-neutral-800: #484644;
+  --color-neutral-900: #3a3837;
+  --color-neutral-950: #262422;
+
+  /* Colors — Neutrals */
+  --color-neutral-50: #000000;
+  --color-neutral-100: #262422;
+
+  /* Colors — Backgrounds */
+  --color-bg: #fff7ee;
+  --color-bg-1: #e43130;
+  --color-bg-2: #b4211f;
+  --color-bg-3: #fbdec4;
+  --color-bg-4: #262422;
+  --color-bg-5: #2b0e0c;
+  --color-bg-6: #7a1512;
+
+  /* Colors — Text */
+  --color-text: #000000;
+  --color-text-1: #2b0e0c;
+  --color-text-2: #fbdec4;
+  --color-text-3: #fff7ee;
+  --color-text-4: #ffc93c;
+
+  /* Semantic pairs */
+  --surface-page-bg: #fff7ee;
+  --surface-page-fg: #000000; /* 19.79:1 AAA */
+  --surface-raised-bg: #e43130;
+  --surface-raised-fg: #000000; /* 4.78:1 AA */
+  --action-primary-bg: #ffc93c;
+  --action-primary-fg: #000000; /* 13.67:1 AAA */
+  --action-secondary-bg: #e43130;
+  --action-secondary-fg: #000000; /* 4.78:1 AA */
+  --action-accent-bg: #7a1512;
+  --action-accent-fg: #fff7ee; /* 10.18:1 AAA */
+
+  /* Typography — Families */
+  --font-sans: 'Poppins', sans-serif;
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-font-2: 'Gochi Hand', sans-serif;
+
+  /* Typography — Named scale */
+  --font-size-h1: 94.72px;
+  --font-size-h2: 69.12px;
+  --font-size-title-1: 46.4px;
+  --font-size-title-2: 41.6px;
+  --font-size-title-3: 30.4px;
+  --font-size-title-4: 29.0304px;
+  --font-size-title-5: 24px;
+  --font-size-h3: 21.6px;
+  --font-size-title-6: 19.2px;
+  --font-size-body: 17.2px;
+  --font-size-body-sm: 16.8px;
+  --font-size-micro: 16px;
+  --font-size-sm-3: 15.2px;
+  --font-size-sm-4: 14.72px;
+
+  /* Layout */
+  --container-width: 1180px;
+  --container-gutter: 16px;
+  --section-rhythm: 115px;
+  --grid-columns: 2;
+
+  /* Spacing */
+  --spacing-2: 2px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-77: 77px;
+  --spacing-80: 80px;
+  --spacing-90: 90px;
+  --spacing-115: 115px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-xl: 24px;
+  --radius-full: 28px;
+  --radius-full: 50px;
+  --radius-full: 999px;
+
+  /* Box Shadows */
+  --shadow-xs: rgb(43, 14, 12) 0px 5px 0px 0px;
+  --shadow-sm: rgb(122, 21, 18) 0px 8px 0px 0px;
+  --shadow-md: rgba(255, 201, 60, 0.18) 0px 0px 0px 6px, rgba(255, 201, 60, 0.45) 0px 0px 34px 0px;
+  --shadow-lg: rgba(60, 6, 4, 0.45) 0px 30px 60px 0px;
+
+  /* Original Site Variables */
+  /* — radii — */
+  --radius: 18px;
+  /* — other — */
+  --red: #E43130;
+  --red-deep: #B4211F;
+  --red-ink: #7A1512;
+  --peach: #FBDEC4;
+  --paper: #FFF7EE;
+  --ink: #2B0E0C;
+  --ink-soft: #6A3B34;
+  --sun: #FFC93C;
+  --chalk: #262422;
+  --veg: #1E8E3E;
+  --line: rgba(43,14,12,.14);
+  --display: "Bricolage Grotesque","Bricolage Fallback","Arial Black",system-ui,sans-serif;
+  --body: "Poppins","Poppins Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand: "Gochi Hand","Poppins","Comic Sans MS",cursive;
+  --s-1: clamp(.8rem,.78rem + .1vw,.88rem);
+  --s0: clamp(1rem,.97rem + .15vw,1.075rem);
+  --s1: clamp(1.15rem,1.08rem + .35vw,1.35rem);
+  --s2: clamp(1.4rem,1.2rem + .9vw,1.9rem);
+  --s3: clamp(1.8rem,1.4rem + 1.9vw,2.9rem);
+  --s4: clamp(2.3rem,1.6rem + 3.4vw,4.4rem);
+  --s5: clamp(2.7rem,1.6rem + 5.4vw,6.2rem);
+  --wrap: 1180px;
+  --head-h: 68px;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  /* — semantic — */
+  success: [object Object];
+  warning: [object Object];
+  error: [object Object];
+  info: [object Object];
+
+}

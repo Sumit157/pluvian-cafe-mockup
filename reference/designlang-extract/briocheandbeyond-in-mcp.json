@@ -1,0 +1,578 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#fbdec4",
+        "rgb": {
+          "r": 251,
+          "g": 222,
+          "b": 196,
+          "a": 1
+        },
+        "hsl": {
+          "h": 28,
+          "s": 87,
+          "l": 88
+        },
+        "count": 564,
+        "areaShare": 0.255,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#2b0e0c",
+        "rgb": {
+          "r": 43,
+          "g": 14,
+          "b": 12,
+          "a": 1
+        },
+        "hsl": {
+          "h": 4,
+          "s": 56,
+          "l": 11
+        },
+        "count": 508,
+        "areaShare": 0.006,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 74,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#6a3b34",
+        "rgb": {
+          "r": 106,
+          "g": 59,
+          "b": 52,
+          "a": 1
+        },
+        "hsl": {
+          "h": 8,
+          "s": 34,
+          "l": 31
+        },
+        "count": 62,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#fff7ee",
+        "rgb": {
+          "r": 255,
+          "g": 247,
+          "b": 238,
+          "a": 1
+        },
+        "hsl": {
+          "h": 32,
+          "s": 100,
+          "l": 97
+        },
+        "count": 52,
+        "areaShare": 0.601,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#ffc93c",
+        "rgb": {
+          "r": 255,
+          "g": 201,
+          "b": 60,
+          "a": 1
+        },
+        "hsl": {
+          "h": 43,
+          "s": 100,
+          "l": 62
+        },
+        "count": 23,
+        "areaShare": 0.003,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#e43130",
+        "rgb": {
+          "r": 228,
+          "g": 49,
+          "b": 48,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 77,
+          "l": 54
+        },
+        "count": 16,
+        "areaShare": 0.098,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#7a1512",
+        "rgb": {
+          "r": 122,
+          "g": 21,
+          "b": 18,
+          "a": 1
+        },
+        "hsl": {
+          "h": 2,
+          "s": 74,
+          "l": 27
+        },
+        "count": 4,
+        "areaShare": 0.017,
+        "contexts": [
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#1e8e3e",
+        "rgb": {
+          "r": 30,
+          "g": 142,
+          "b": 62,
+          "a": 1
+        },
+        "hsl": {
+          "h": 137,
+          "s": 65,
+          "l": 34
+        },
+        "count": 1,
+        "areaShare": 0,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#b4211f",
+        "rgb": {
+          "r": 180,
+          "g": 33,
+          "b": 31,
+          "a": 1
+        },
+        "hsl": {
+          "h": 1,
+          "s": 71,
+          "l": 41
+        },
+        "count": 1,
+        "areaShare": 0.003,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#262422",
+        "rgb": {
+          "r": 38,
+          "g": 36,
+          "b": 34,
+          "a": 1
+        },
+        "hsl": {
+          "h": 30,
+          "s": 6,
+          "l": 14
+        },
+        "count": 1,
+        "areaShare": 0.016,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#b9844f",
+        "rgb": {
+          "r": 185,
+          "g": 132,
+          "b": 79,
+          "a": 1
+        },
+        "hsl": {
+          "h": 30,
+          "s": 43,
+          "l": 52
+        },
+        "count": 1,
+        "areaShare": 0,
+        "contexts": [
+          "border"
+        ]
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 68
+      },
+      "heading": null,
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "site-head"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 525.90625,
+        "y": 13,
+        "w": 688.09375,
+        "h": 42
+      },
+      "heading": null,
+      "buttonCount": 1,
+      "cardCount": 0,
+      "className": "nav"
+    },
+    {
+      "role": "content",
+      "tag": "main",
+      "bounds": {
+        "x": 0,
+        "y": 68,
+        "w": 1280,
+        "h": 10337.296875
+      },
+      "heading": "Pune’s big brioche burger joint.",
+      "buttonCount": 8,
+      "cardCount": 10,
+      "className": null
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 68,
+        "w": 1280,
+        "h": 842.9375
+      },
+      "heading": "Pune’s big brioche burger joint.",
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "hero"
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 1021.09375,
+        "w": 1280,
+        "h": 2880
+      },
+      "heading": "Six layers. One very big bite.",
+      "buttonCount": 1,
+      "cardCount": 6,
+      "className": "build"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 3901.09375,
+        "w": 1280,
+        "h": 1124.1875
+      },
+      "heading": "What to order on your first visit",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "band band--paper"
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 5025.28125,
+        "w": 1280,
+        "h": 708.453125
+      },
+      "heading": "Boom Boom Shrimp, for the prawn people.",
+      "buttonCount": 1,
+      "cardCount": 1,
+      "className": "band band--red"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 5733.734375,
+        "w": 1280,
+        "h": 689.375
+      },
+      "heading": "WRITTEN ON THE BOARD BY OUR DOOR\nHappiness comes from good burger.",
+      "buttonCount": 0,
+      "cardCount": 3,
+      "className": "band band--peach"
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 6423.109375,
+        "w": 1280,
+        "h": 708.453125
+      },
+      "heading": "Steel trays, red paper, serious crunch.",
+      "buttonCount": 1,
+      "cardCount": 0,
+      "className": "band band--paper"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 7131.5625,
+        "w": 1280,
+        "h": 1379.515625
+      },
+      "heading": "A red diner in Gujarat Colony, Kothrud.",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "band band--peach"
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 8511.078125,
+        "w": 1280,
+        "h": 861.03125
+      },
+      "heading": "Come hungry.",
+      "buttonCount": 3,
+      "cardCount": 0,
+      "className": "band band--red visit-band"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 9372.109375,
+        "w": 1280,
+        "h": 1033.1875
+      },
+      "heading": "Questions people ask us",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "band band--paper"
+    },
+    {
+      "role": "footer",
+      "tag": "footer",
+      "bounds": {
+        "x": 0,
+        "y": 10405.296875,
+        "w": 1280,
+        "h": 433.984375
+      },
+      "heading": "FIND US",
+      "buttonCount": 0,
+      "cardCount": 6,
+      "className": "site-foot"
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "a>svg",
+      "instanceCount": 6,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 201, 60)",
+            "color": "rgb(43, 14, 12)",
+            "padding": "9px 18px 9px 18px",
+            "borderRadius": "999px",
+            "border": "2px solid rgb(43, 14, 12) rgb(43, 14, 12) rgba(0, 0, 0, 0)",
+            "fontSize": "14.72px",
+            "fontWeight": "500"
+          },
+          "instanceCount": 4
+        },
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(251, 222, 196)",
+            "padding": "12px 22px 12px 22px",
+            "borderRadius": "999px",
+            "border": "2px solid rgb(251, 222, 196)",
+            "fontSize": "17.2px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 2
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "structuralHash": "div>svg",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(251, 222, 196)",
+            "color": "rgb(251, 222, 196)",
+            "padding": "32px 32px 32px 32px",
+            "borderRadius": "28px",
+            "border": "2px solid rgb(122, 21, 18)",
+            "fontSize": "17.2px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "a",
+      "instanceCount": 2,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(228, 49, 48)",
+            "color": "rgb(255, 247, 238)",
+            "padding": "12px 22px 12px 22px",
+            "borderRadius": "999px",
+            "border": "2px solid rgba(0, 0, 0, 0)",
+            "fontSize": "17.2px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 2
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button",
+      "instanceCount": 1,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 247, 238)",
+            "color": "rgb(43, 14, 12)",
+            "padding": "7px 16px 7px 16px",
+            "borderRadius": "999px",
+            "border": "2px solid rgb(43, 14, 12)",
+            "fontSize": "14.4px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 1
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": [
+      {
+        "fg": "#fff7ee",
+        "bg": "#e43130",
+        "ratio": 4.14,
+        "rule": "AA-normal",
+        "suggestion": {
+          "replace": "fg",
+          "color": "#000000",
+          "newRatio": 4.78
+        }
+      }
+    ]
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://briocheandbeyond.in/",
+        "totalBytes": 31532,
+        "usedBytes": 15586,
+        "unusedBytes": 15946,
+        "unusedPercent": 51
+      }
+    ],
+    "totalBytes": 31532,
+    "usedBytes": 15586,
+    "unusedBytes": 15946,
+    "unusedPercent": 51,
+    "importantCount": 4,
+    "duplicates": 611,
+    "vendorPrefixes": {
+      "webkit": 4,
+      "moz": 0,
+      "ms": 0,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        0,
+        5,
+        2
+      ],
+      "average": [
+        0,
+        1.31,
+        0.48
+      ],
+      "count": 319
+    },
+    "issues": [
+      "4 !important rules",
+      "611 duplicate declarations",
+      "51% unused CSS"
+    ]
+  }
+}
