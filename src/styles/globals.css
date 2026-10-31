@@ -68,6 +68,17 @@ ol[class] {
   padding: 0;
 }
 
+/* App shell layout: header / main / footer with a sticky-bottom footer */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+#root > main {
+  flex: 1;
+}
+
 /* ── Base elements ──────────────────────────────────────────── */
 h1,
 h2,
@@ -271,6 +282,12 @@ a:hover {
 
 .btn:active {
   transform: translateY(1px);
+}
+
+/* Small variant — header CTAs, compact contexts */
+.btn--sm {
+  padding: 0.6rem 1.3rem;
+  font-size: var(--text-xs);
 }
 
 /* Primary — forest on cream: 10.4:1 */
