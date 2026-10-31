@@ -2,11 +2,12 @@ import { SiteHeader } from './components/layout/SiteHeader/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter/SiteFooter';
 import { HeroSection } from './components/sections/HeroSection/HeroSection';
 import { StorySection } from './components/sections/StorySection/StorySection';
+import { MenuSection } from './components/sections/MenuSection/MenuSection';
 
 /**
  * The Pluvian — application shell.
- * Sections (menu, gallery, visit, FAQ) replace the
- * placeholder content in Phases 5–8.
+ * Sections (gallery, visit, FAQ) replace the
+ * placeholder content in Phases 6–8.
  */
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
       <main id="main">
         <HeroSection />
         <StorySection />
+        <MenuSection />
       </main>
       <SiteFooter />
     </>
