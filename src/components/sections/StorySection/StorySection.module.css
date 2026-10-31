@@ -1,0 +1,169 @@
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 4 — STORY
+   Cream band alternating against the paper hero. Editorial
+   statement + numbered pillars + verified menu-section strip.
+   ═══════════════════════════════════════════════════════════════ */
+
+.story {
+  position: relative;
+  background-color: var(--surface-raised); /* cream — alternates the paper */
+  padding-block: var(--section-space);
+  overflow: clip;
+  /* Hairline seams top and bottom echo the menu binder's debossing */
+  box-shadow:
+    inset 0 1px 0 rgba(107, 81, 66, 0.14),
+    inset 0 -1px 0 rgba(107, 81, 66, 0.14);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(2rem, 4vw, 4rem) var(--grid-gap);
+}
+
+/* ── Oversized ghost monogram ──────────────────────────────────
+   Decorative only (sage is decorative-per-tokens, never text
+   content — this is aria-hidden and non-essential).             */
+.monogram {
+  position: absolute;
+  top: -0.12em;
+  right: -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(12rem, 30vw, 26rem);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--color-sage);
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ── Header / statement ──────────────────────────────────────── */
+.header {
+  grid-column: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+  max-width: 22ch;
+}
+
+/* ── Body copy ───────────────────────────────────────────────── */
+.body {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-self: end;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ── Numbered pillars ────────────────────────────────────────── */
+.pillars {
+  grid-column: 1 / span 12;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(107, 81, 66, 0.18);
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pillarIndex {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-clay); /* decorative accent — numeral only, 3.1:1 is
+                               acceptable for this non-essential ornament;
+                               the pillar text itself uses AA colors */
+}
+
+.pillarTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+}
+
+.pillarBody {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: 34ch;
+}
+
+/* ── Menu-section strip ────────────────────────────────────────
+   Transcribed section names from the printed menu — a quiet
+   "index" that foreshadows the Phase 5 menu section.            */
+.strip {
+  grid-column: 1 / span 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(107, 81, 66, 0.18);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-cocoa); /* 6.4:1 on cream — AA safe */
+}
+
+.stripDot {
+  margin-left: 0.6rem;
+  color: var(--color-clay);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .header,
+  .body,
+  .pillars,
+  .strip {
+    grid-column: 1 / -1;
+  }
+
+  .body {
+    align-self: auto;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .monogram {
+    font-size: clamp(9rem, 40vw, 14rem);
+    opacity: 0.12;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .header {
+    grid-column: 1 / span 7;
+  }
+
+  .body {
+    grid-column: 8 / span 5;
+  }
+}
