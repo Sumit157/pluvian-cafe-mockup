@@ -188,7 +188,11 @@
 
   .figure {
     grid-column: 8 / span 5;
-    justify-self: end;
+    /* Centred in its track rather than pinned to the container's
+       right edge: splits the unused track space evenly, pulling the
+       photo ~40-50px toward the text without touching the copy
+       column, the container, or the photo's size. */
+    justify-self: center;
   }
 
   .frame {
