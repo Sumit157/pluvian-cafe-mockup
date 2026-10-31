@@ -69,12 +69,14 @@
      reference system (1180px column, ~115px section rhythm).    */
   --container: 1180px;
   --gutter: clamp(1rem, 3vw, 2rem);
+  --header-h: 4.5rem; /* sticky header height — used by anchor scroll offset */
   --section-space: clamp(4.5rem, 8vw, 7.2rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;

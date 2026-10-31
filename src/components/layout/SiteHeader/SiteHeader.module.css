@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-  min-height: 4.5rem;
+  min-height: var(--header-h);
 }
 
 .brand {

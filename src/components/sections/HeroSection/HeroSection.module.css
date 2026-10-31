@@ -172,8 +172,32 @@
     line-height: 0.98;
   }
 
+  /* Opening-viewport composition:
+     - less air between the sticky header and the hero;
+     - copy top-aligned to the photo's top edge (shared grid line);
+     - photo pushed toward the right viewport edge;
+     - photo taller than the space below the header, so its lower
+       edge crosses the fold and a sliver sits out of sight on
+       first paint (clipped by .hero's overflow, never by scrolling). */
+  .hero {
+    padding-block: clamp(1.5rem, 2.5vw, 2.5rem) clamp(3rem, 8vw, 7rem);
+  }
+
+  .inner {
+    align-items: start;
+  }
+
+  .figure {
+    /* Bleed toward the viewport edge, keeping ~2.5rem of air:
+       distance from container edge to viewport edge minus 2.5rem. */
+    margin-right: calc(
+      -1 * max(0rem, (100vw - var(--container)) / 2 - 2.5rem)
+    );
+  }
+
   .frame {
-    aspect-ratio: 4 / 5;
-    max-height: 78vh;
+    aspect-ratio: auto;
+    max-height: none;
+    height: min(94svh, 1400px);
   }
 }

@@ -20,8 +20,10 @@ html {
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
-  /* Anchor jumps clear the sticky header (header height set in Phase 2). */
-  scroll-padding-top: 6rem;
+  /* Anchor jumps land exactly at the sticky header's bottom edge —
+     no sliver of the previous section left visible above the target.
+     (+1px accounts for the header's scrolled-state border.) */
+  scroll-padding-top: calc(var(--header-h) + 1px);
 }
 
 body {
