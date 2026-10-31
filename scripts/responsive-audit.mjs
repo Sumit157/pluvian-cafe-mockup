@@ -30,9 +30,12 @@ const widths = [320, 375, 430, 600, 768, 899, 900, 1024, 1280, 1440, 1920];
 
 /** Window size → zoom level → equivalent CSS viewport width. */
 const zoomLevels = [
-  { zoom: 80, window: { width: 1440, height: 900 } },
-  { zoom: 90, window: { width: 1440, height: 900 } },
   { zoom: 100, window: { width: 1440, height: 900 } },
+  { zoom: 80, window: { width: 1440, height: 900 } },
+  { zoom: 67, window: { width: 1440, height: 900 } },
+  { zoom: 50, window: { width: 1440, height: 900 } },
+  { zoom: 33, window: { width: 1440, height: 900 } },
+  { zoom: 90, window: { width: 1440, height: 900 } },
   { zoom: 110, window: { width: 1440, height: 900 } },
   { zoom: 125, window: { width: 1440, height: 900 } },
   { zoom: 150, window: { width: 1440, height: 900 } },
@@ -104,6 +107,26 @@ const auditPage = () => {
       headingIssues.push({ tag: h.tagName, text: h.textContent.slice(0, 40), left: +r.left.toFixed(1), right: +r.right.toFixed(1) });
     }
   }
+  // Container anchoring: hero photo + story monogram must stay
+  // aligned with the centred content container, not the viewport.
+  const containerEl = document.querySelector('main .container');
+  const cont = containerEl ? containerEl.getBoundingClientRect() : null;
+  const frameEl = document.querySelector('figure > div');
+  const monoEl = document.querySelector('[class*="monogram"]');
+  const align = cont
+    ? {
+        containerRight: +cont.right.toFixed(1),
+        containerLeft: +cont.left.toFixed(1),
+        frameRight: frameEl ? +frameEl.getBoundingClientRect().right.toFixed(1) : null,
+        // how far the photo may exceed the container's right edge
+        frameOverhang: frameEl ? +(frameEl.getBoundingClientRect().right - cont.right).toFixed(1) : null,
+        monoRight: monoEl ? +monoEl.getBoundingClientRect().right.toFixed(1) : null,
+        monoOverhang: monoEl ? +(monoEl.getBoundingClientRect().right - cont.right).toFixed(1) : null,
+        // distance from each element to the viewport's right edge
+        frameToViewportEdge: frameEl ? +(vw - frameEl.getBoundingClientRect().right).toFixed(1) : null,
+        monoToViewportEdge: monoEl ? +(vw - monoEl.getBoundingClientRect().right).toFixed(1) : null,
+      }
+    : null;
   return {
     vw,
     scrollWidth: document.documentElement.scrollWidth,
@@ -114,6 +137,7 @@ const auditPage = () => {
     desktopNavVisible,
     hamburgerVisible,
     headingIssues,
+    align,
   };
 };
 
@@ -146,7 +170,7 @@ async function run(label, viewport, { shot = false } = {}) {
     await page.waitForTimeout(700);
     await page.screenshot({ path: `${outDir}${label}-menu.png` });
   }
-  const fmt = (r) => (r ? `${r.vw}px overflow=${r.horizontalOverflow} cols=${r.menuCols} navOverlap=${r.navOverlap} nav=${r.desktopNavVisible} burger=${r.hamburgerVisible} offenders=${r.offenders.length} headingIssues=${r.headingIssues.length}${r.offenders.length ? ' :: ' + JSON.stringify(r.offenders.slice(0, 3)) : ''}${r.headingIssues.length ? ' HEAD:' + JSON.stringify(r.headingIssues.slice(0, 2)) : ''}` : 'n/a');
+  const fmt = (r) => (r ? `${r.vw}px overflow=${r.horizontalOverflow} cols=${r.menuCols} navOverlap=${r.navOverlap} nav=${r.desktopNavVisible} burger=${r.hamburgerVisible} offenders=${r.offenders.length} headingIssues=${r.headingIssues.length}${r.align ? ` align[container=${r.align.containerLeft}..${r.align.containerRight} frameOverhang=${r.align.frameOverhang} frameGap=${r.align.frameToViewportEdge} monoOverhang=${r.align.monoOverhang} monoGap=${r.align.monoToViewportEdge}]` : ''}${r.offenders.length ? ' :: ' + JSON.stringify(r.offenders.slice(0, 3)) : ''}${r.headingIssues.length ? ' HEAD:' + JSON.stringify(r.headingIssues.slice(0, 2)) : ''}` : 'n/a');
   console.log(`[${label}] TOP   ${fmt(top)}`);
   console.log(`[${label}] MENU  ${fmt(menu)}`);
   if (drawer) console.log(`[${label}] DRAWER ${fmt(drawer)}`);
@@ -161,7 +185,7 @@ for (const w of widths) {
 console.log('── Browser zoom equivalents (window/Z) ──');
 for (const { zoom, window: win } of zoomLevels) {
   const vp = { width: Math.round(win.width / (zoom / 100)), height: Math.round(win.height / (zoom / 100)) };
-  await run(`z${zoom}-win${win.width}`, vp, { shot: [80, 200].includes(zoom) });
+  await run(`z${zoom}-win${win.width}`, vp, { shot: [100, 80, 67, 50, 33, 200].includes(zoom) });
 }
 
 await browser.close();

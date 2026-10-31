@@ -178,13 +178,21 @@
   }
 
   .figure {
-    /* Bleed toward the viewport edge, keeping ~2.5rem of air:
-       distance from container edge to viewport edge minus 2.5rem.
-       The frame is then re-inset by the same amount (below), so the
-       photo keeps its exact original 4:5 size while sitting further
-       right — without this, aspect-ratio + max-height would cancel
-       the bleed by resolving width from the clamped height. */
-    --hero-bleed: max(0rem, (100vw - var(--container)) / 2 - 2.5rem);
+    /* Small rightward shift of the photo relative to its grid column:
+       distance from container edge to viewport edge minus ~2.5rem of
+       air, CAPPED at 5.625rem (the verified 1440px value). The cap is
+       what keeps the composition anchored to the centred container on
+       unusually wide viewports (ultra-wide monitors, extreme zoom-out)
+       — without it the photo would drift to the browser's right edge,
+       leaving a growing void between text and image. The frame is
+       then re-inset by the same amount (below), so the photo keeps
+       its exact original 4:5 size while sitting further right —
+       without this, aspect-ratio + max-height would cancel the bleed
+       by resolving width from the clamped height. */
+    --hero-bleed: min(
+      5.625rem,
+      max(0rem, (100vw - var(--container)) / 2 - 2.5rem)
+    );
     margin-right: calc(-1 * var(--hero-bleed));
   }
 

@@ -25,11 +25,21 @@
 
 /* ── Oversized ghost monogram ──────────────────────────────────
    Decorative only (sage is decorative-per-tokens, never text
-   content — this is aria-hidden and non-essential).             */
+   content — this is aria-hidden and non-essential).
+
+   Positioned inside the centred `.inner` container (not the
+   full-width section), so its offset is measured from the content
+   edge — it can never drift to the browser's right edge on
+   ultra-wide viewports or extreme zoom-out. z-index -1 keeps it
+   painted behind the in-flow text of .inner.                   */
 .monogram {
   position: absolute;
-  top: -0.12em;
+  /* Same visual offset as before the container re-anchoring: the old
+     rule measured from the section's padding box, .inner starts one
+     --section-space lower. */
+  top: calc(-0.12em - var(--section-space));
   right: -0.04em;
+  z-index: -1;
   font-family: var(--font-display);
   font-size: clamp(12rem, 30vw, 26rem);
   line-height: 1;
@@ -38,7 +48,6 @@
   opacity: 0.16;
   pointer-events: none;
   user-select: none;
-  z-index: 0;
 }
 
 /* ── Header / statement ──────────────────────────────────────── */

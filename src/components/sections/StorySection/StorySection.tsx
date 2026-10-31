@@ -53,11 +53,14 @@ const menuSections = [
 export function StorySection() {
   return (
     <section id="story" className={styles.story} aria-labelledby="story-heading">
-      <span className={styles.monogram} aria-hidden="true">
-        P.
-      </span>
-
       <div className={`container ${styles.inner}`}>
+        {/* Decorative monogram — anchored to the centred content
+            container (not the section/viewport edge) so it stays part
+            of the composition on ultra-wide viewports and extreme
+            zoom-out. z-index -1 keeps it behind the text. */}
+        <span className={styles.monogram} aria-hidden="true">
+          P.
+        </span>
         <header className={styles.header}>
           <p className="eyebrow">The story</p>
           <h2 id="story-heading" className={`display-2 ${styles.heading}`}>
