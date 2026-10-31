@@ -7,8 +7,11 @@ type WordmarkProps = {
 };
 
 /**
- * Text wordmark with a raindrop mark — placeholder for the final brand
- * logo. Renders in the display serif so it reads as the brand, not UI.
+ * Brand wordmark (public/the-pluvian-logo.svg), rendered via CSS mask so
+ * it paints in `currentColor` — forest on light surfaces, cream when
+ * `inverse`. A visually-hidden text label keeps it accessible wherever
+ * it appears without a wrapping link (drawer, footer); inside the header
+ * link the link itself already carries the accessible name.
  */
 export function Wordmark({ inverse = false, className }: WordmarkProps) {
   const classes = [styles.wordmark, inverse ? styles.inverse : '', className ?? '']
@@ -17,13 +20,8 @@ export function Wordmark({ inverse = false, className }: WordmarkProps) {
 
   return (
     <span className={classes}>
-      <svg className={styles.mark} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <path
-          d="M16 3.5c5 6 8 10 8 13.7a8 8 0 0 1-16 0C8 13.5 11 9.5 16 3.5Z"
-          fill="currentColor"
-        />
-      </svg>
-      <span className={styles.text}>The Pluvian</span>
+      <span className={styles.logo} aria-hidden="true" />
+      <span className="visually-hidden">The Pluvian</span>
     </span>
   );
 }

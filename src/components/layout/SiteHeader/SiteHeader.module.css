@@ -26,7 +26,8 @@
 
 .brand {
   text-decoration: none;
-  flex-shrink: 0;
+  flex-shrink: 1; /* safety valve at extreme zoom/narrow widths */
+  min-width: 0;
 }
 
 .brand:hover {

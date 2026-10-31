@@ -1,7 +1,6 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   color: var(--color-forest);
 }
 
@@ -9,17 +8,22 @@
   color: var(--color-cream);
 }
 
-.mark {
-  width: 1.15em;
-  height: 1.15em;
-  flex-shrink: 0;
+/* The logo SVG is painted as a mask so it takes the element's colour —
+   one asset works on both cream and forest surfaces. */
+.logo {
+  display: block;
+  /* Fluid so the header never overflows at extreme zoom/narrow widths
+     (e.g. 195px CSS width = 390px window at 200% zoom). */
+  width: min(10.5rem, 34vw);
+  aspect-ratio: 2030 / 540;
+  background-color: currentColor;
+  -webkit-mask: url('/the-pluvian-logo.svg') no-repeat center / contain;
+  mask: url('/the-pluvian-logo.svg') no-repeat center / contain;
 }
 
-.text {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  white-space: nowrap;
+/* Header sizing — slightly smaller than the drawer/footer treatment. */
+@media (max-width: 899px) {
+  .logo {
+    width: min(9rem, 34vw);
+  }
 }
