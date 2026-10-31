@@ -154,6 +154,13 @@
 
   .figure {
     grid-column: 6 / span 7;
+    justify-self: end;
+  }
+
+  /* Restrained editorial portrait: capped width, right-aligned in
+     the column (still inside the shared container). */
+  .frame {
+    width: min(100%, 23.25rem);
   }
 }
 
@@ -167,40 +174,28 @@
 
   /* Opening-viewport composition:
      - less air between the sticky header and the hero;
-     - copy top-aligned to the photo's top edge (shared grid line);
-     - photo shifted toward the right viewport edge, original size. */
+     - copy and photo vertically centred against each other (grid
+       alignment — one balanced editorial spread);
+     - photo capped at ~372px wide so it never dominates, and held
+       inside the shared centred container. */
   .hero {
     padding-block: clamp(1.5rem, 2.5vw, 2.5rem) clamp(3rem, 8vw, 7rem);
   }
 
-  .inner {
-    align-items: start;
+  .copy {
+    grid-column: 1 / span 7;
   }
 
   .figure {
-    /* Small rightward shift of the photo relative to its grid column:
-       distance from container edge to viewport edge minus ~2.5rem of
-       air, CAPPED at 5.625rem (the verified 1440px value). The cap is
-       what keeps the composition anchored to the centred container on
-       unusually wide viewports (ultra-wide monitors, extreme zoom-out)
-       — without it the photo would drift to the browser's right edge,
-       leaving a growing void between text and image. The frame is
-       then re-inset by the same amount (below), so the photo keeps
-       its exact original 4:5 size while sitting further right —
-       without this, aspect-ratio + max-height would cancel the bleed
-       by resolving width from the clamped height. */
-    --hero-bleed: min(
-      5.625rem,
-      max(0rem, (100vw - var(--container)) / 2 - 2.5rem)
-    );
-    margin-right: calc(-1 * var(--hero-bleed));
+    grid-column: 8 / span 5;
+    justify-self: end;
   }
 
   .frame {
-    /* Original framing, restored: portrait 4/5, capped at 78vh —
-       shifted right by the bleed, top-aligned with the copy. */
+    /* Responsive portrait width — ~372px max on standard desktop,
+       grows fluidly below that, never bloats on ultrawide. The 4:5
+       ratio and object-fit keep the photo undistorted. */
+    width: clamp(16rem, 26vw, 23.25rem);
     aspect-ratio: 4 / 5;
-    max-height: 78vh;
-    margin-left: var(--hero-bleed);
   }
 }
