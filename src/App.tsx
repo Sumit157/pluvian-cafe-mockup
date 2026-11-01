@@ -5,10 +5,12 @@ import { StorySection } from './components/sections/StorySection/StorySection';
 import { MenuSection } from './components/sections/MenuSection/MenuSection';
 import { GallerySection } from './components/sections/GallerySection/GallerySection';
 import { VisitSection } from './components/sections/VisitSection/VisitSection';
+import { FAQSection } from './components/sections/FAQSection/FAQSection';
 
 /**
  * The Pluvian — application shell.
- * The FAQ section replaces placeholder content in Phase 8.
+ * Homepage sections in sitemap order (docs/05): hero, story,
+ * menu, gallery, visit, FAQ.
  */
 export default function App() {
   return (
@@ -23,6 +25,7 @@ export default function App() {
         <MenuSection />
         <GallerySection />
         <VisitSection />
+        <FAQSection />
       </main>
       <SiteFooter />
     </>

@@ -1,0 +1,151 @@
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 8 — FAQ
+   Paper band between the cream Visit band and the dark footer.
+   Editorial two-column: heading block left, disclosure list right.
+   Answers only ever carry verified facts (null-protocol — see
+   src/data/faq.ts).
+   ═══════════════════════════════════════════════════════════════ */
+
+.faq {
+  background-color: var(--surface-page); /* paper */
+  padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3.5rem, 5.5vw, 5rem);
+  /* Hairline seams echo the story/visit bands. */
+  box-shadow:
+    inset 0 1px 0 rgba(107, 81, 66, 0.14),
+    inset 0 -1px 0 rgba(107, 81, 66, 0.14);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem) var(--grid-gap);
+  align-items: start;
+}
+
+/* ── Header block ────────────────────────────────────────────── */
+.header {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+}
+
+.lede {
+  font-size: var(--text-base);
+  color: var(--color-muted); /* 5.1:1 on paper — AA safe */
+  max-width: 40ch;
+}
+
+/* ── Disclosure list ─────────────────────────────────────────── */
+.list {
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-bottom: 1px solid rgba(107, 81, 66, 0.18);
+}
+
+.item:first-child {
+  border-top: 1px solid rgba(107, 81, 66, 0.18);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  cursor: pointer;
+  list-style: none; /* Firefox: remove the default marker */
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.summary::-webkit-details-marker {
+  display: none; /* Safari: hide the default marker */
+}
+
+.summary:hover {
+  color: var(--color-brand-green);
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.question {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-heading);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-moss);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.item[open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Answer panel: the <details> body is always in the DOM but only
+   rendered when open, so a single entrance animation per open is
+   all that's needed (closing is instant — no jarring reverse). */
+.answerWrap {
+  padding-bottom: var(--space-5);
+  animation: answer-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+
+.answer {
+  font-size: var(--text-base);
+  color: var(--color-muted); /* 5.1:1 on paper — AA safe */
+  max-width: 60ch;
+}
+
+.link {
+  color: var(--color-forest);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--color-brand-green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  .header {
+    grid-column: 1 / -1;
+  }
+
+  .list {
+    grid-column: 1 / -1;
+  }
+}
