@@ -7,7 +7,9 @@
 .menu {
   background-color: var(--surface-inverse); /* deep forest */
   color: var(--text-inverse);
-  padding-block: var(--section-space);
+  /* Asymmetric, matched to the story band's family: the heading sits
+     closer to the incoming seam than the legend leaves to the next. */
+  padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3.5rem, 5.5vw, 5rem);
   /* anchor offset handled globally by html { scroll-padding-top } */
 }
 

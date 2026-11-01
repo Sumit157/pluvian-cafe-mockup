@@ -6,8 +6,13 @@
 
 .story {
   position: relative;
+  /* Section-specific asymmetric rhythm: content starts closer to the
+     seam above than it leaves to the seam below, so transitions read
+     as deliberate pacing instead of double-width voids. */
+  --pad-top: clamp(3rem, 5vw, 4.5rem);
+  --pad-bottom: clamp(3.5rem, 5.5vw, 5rem);
   background-color: var(--surface-raised); /* cream — alternates the paper */
-  padding-block: var(--section-space);
+  padding-block: var(--pad-top) var(--pad-bottom);
   overflow: clip;
   /* Hairline seams top and bottom echo the menu binder's debossing */
   box-shadow:
@@ -34,10 +39,9 @@
    painted behind the in-flow text of .inner.                   */
 .monogram {
   position: absolute;
-  /* Same visual offset as before the container re-anchoring: the old
-     rule measured from the section's padding box, .inner starts one
-     --section-space lower. */
-  top: calc(-0.12em - var(--section-space));
+  /* Bleeds off the section's top edge: .inner starts one --pad-top
+     lower, so this offset tracks the story's actual top padding. */
+  top: calc(-0.12em - var(--pad-top));
   right: -0.04em;
   z-index: -1;
   font-family: var(--font-display);

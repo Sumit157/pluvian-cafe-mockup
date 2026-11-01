@@ -7,7 +7,9 @@
 
 .gallery {
   background-color: var(--surface-page); /* paper */
-  padding-block: var(--section-space);
+  /* Tightest top of the bands — the heading is the section's opener
+     and should feel attached to the seam below the dark menu. */
+  padding-block: clamp(2.75rem, 4.5vw, 4rem) clamp(3rem, 5vw, 4.5rem);
   /* anchor offset handled globally by html { scroll-padding-top } */
 }
 

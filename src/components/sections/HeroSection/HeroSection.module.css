@@ -7,7 +7,7 @@
 .hero {
   /* Push first paint below the sticky header and let the hero own
      the opening viewport on large screens. */
-  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 8vw, 7rem);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.75rem, 5vw, 4.5rem);
   background-color: var(--surface-page);
   overflow: clip;
 }
@@ -180,7 +180,7 @@
      - photo capped at ~372px wide so it never dominates, and held
        inside the shared centred container. */
   .hero {
-    padding-block: clamp(1.5rem, 2.5vw, 2.5rem) clamp(3rem, 8vw, 7rem);
+    padding-block: clamp(1.5rem, 2.5vw, 2.5rem) clamp(3rem, 4.5vw, 4.5rem);
   }
 
   .copy {
