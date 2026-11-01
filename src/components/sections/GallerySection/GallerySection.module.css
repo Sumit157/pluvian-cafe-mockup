@@ -1,0 +1,39 @@
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 6 — GALLERY SECTION
+   Paper band between the dark menu and dark footer (surface
+   alternation). Eyebrow + display heading + lede, then the
+   asymmetrical grid, then an honest rights note.
+   ═══════════════════════════════════════════════════════════════ */
+
+.gallery {
+  background-color: var(--surface-page); /* paper */
+  padding-block: var(--section-space);
+  /* anchor offset handled globally by html { scroll-padding-top } */
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-bottom: var(--space-8);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+}
+
+.lede {
+  font-size: var(--text-base);
+  color: var(--color-muted); /* 5.1:1 on paper — AA safe */
+  max-width: 52ch;
+}
+
+/* Honest rights note — small, quiet, but present. */
+.rights {
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-body, 1.6);
+  color: var(--color-muted);
+  max-width: 60ch;
+}

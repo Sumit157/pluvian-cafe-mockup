@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 6 — GALLERY GRID
+   Desktop: asymmetrical editorial mosaic — 6 columns, varied
+   spans + aspect ratios so the eye moves diagonally down the
+   page rather than reading a uniform contact sheet.
+   Mobile: single swipe-friendly column (full-bleed to gutters).
+   ═══════════════════════════════════════════════════════════════ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.item {
+  margin: 0;
+  display: flex;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 12px);
+  background-color: var(--color-cream);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out, ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .img {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Asymmetrical spans + aspect ratios (desktop) ─────────────
+   Deliberately uneven: a tall portrait anchors the left, squares
+   and landscapes interlock, one full-bleed wide piece breaks the
+   rhythm. Ratios are chosen per-photo to suit its composition. */
+.item:nth-child(1) {
+  grid-column: span 2;
+}
+.item:nth-child(1) .frame {
+  aspect-ratio: 4 / 5;
+}
+
+.item:nth-child(2) {
+  grid-column: span 4;
+}
+.item:nth-child(2) .frame {
+  aspect-ratio: 16 / 10;
+}
+
+.item:nth-child(3) {
+  grid-column: span 3;
+}
+.item:nth-child(3) .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.item:nth-child(4) {
+  grid-column: span 3;
+}
+.item:nth-child(4) .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.item:nth-child(5) {
+  grid-column: span 2;
+}
+.item:nth-child(5) .frame {
+  aspect-ratio: 4 / 5;
+}
+
+.item:nth-child(6) {
+  grid-column: span 4;
+}
+.item:nth-child(6) .frame {
+  aspect-ratio: 16 / 10;
+}
+
+.item:nth-child(7) {
+  grid-column: span 2;
+}
+.item:nth-child(7) .frame {
+  aspect-ratio: 3 / 4;
+}
+
+.item:nth-child(8) {
+  grid-column: span 2;
+}
+.item:nth-child(8) .frame {
+  aspect-ratio: 3 / 4;
+}
+
+.item:nth-child(9) {
+  grid-column: span 2;
+}
+.item:nth-child(9) .frame {
+  aspect-ratio: 3 / 4;
+}
+
+.item:nth-child(10) {
+  grid-column: span 6;
+}
+.item:nth-child(10) .frame {
+  aspect-ratio: 21 / 9;
+}
+
+/* ── Tablet (600–899): simplify to two even columns ─────────── */
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .item:nth-child(n) .frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Let the wide feature piece span both columns. */
+  .item:nth-child(10) {
+    grid-column: span 2;
+  }
+
+  .item:nth-child(10) .frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ── Mobile (<600): swipe-friendly horizontal rail ─────────────
+   Instead of a tall single column, the cards become one
+   horizontally-scrollable, scroll-snap rail (docs/03 "swipe-
+   friendly gallery"). The grid lays out as a single row; the
+   section wrapper provides the overflow + snap. Fixed card width
+   with a gentle 4/5 ratio keeps the swipe predictable. */
+@media (max-width: 599px) {
+  .grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    grid-template-columns: none;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Firefox */
+    /* Bleed to the container edges so the next card peeks in. */
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+    /* Let it scroll past the last card's trailing gutter. */
+    padding-right: var(--space-4);
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none; /* Chrome/Safari — hide, swipe still works */
+  }
+
+  .item:nth-child(n) {
+    grid-column: auto;
+    scroll-snap-align: start;
+  }
+
+  .item:nth-child(n) .frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Honour reduced-motion: drop the hover zoom. */
+@media (prefers-reduced-motion: reduce) {
+  .img {
+    transition: none;
+  }
+
+  .item:hover .img {
+    transform: none;
+  }
+}
