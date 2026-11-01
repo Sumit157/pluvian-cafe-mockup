@@ -1,7 +1,7 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  color: var(--color-brand-green);
+  color: var(--color-forest);
 }
 
 .inverse {
