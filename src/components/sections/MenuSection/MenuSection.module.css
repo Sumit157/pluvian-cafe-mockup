@@ -82,11 +82,26 @@
 }
 
 /* ── Panel / sections ─────────────────────────────────────────── */
+/* Stacked full-width blocks in the printed menu's own rhythm. Each
+   block's item list carries the two-column split (see .listSplit
+   below), so both columns always belong to one section and stay
+   balanced against each other. */
 .panel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.75rem, 4vw, 4rem);
   padding-top: var(--space-8);
+  /* Subtle entrance when a category is switched (panel is keyed by
+     category, so this replays on every change). Neutralised under
+     prefers-reduced-motion by the global override. */
+  animation: panel-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
 }
 
 .panel:focus-visible {
@@ -98,6 +113,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .blockHead {
@@ -112,7 +128,7 @@
 
 .blockName {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: 500;
   font-style: italic;
   letter-spacing: var(--tracking-tight);
@@ -149,6 +165,46 @@
   gap: var(--space-5);
 }
 
+/* Two balanced item columns for sections with enough content (applied
+   from MenuSection.tsx when the section has ≥5 items). Items are
+   placed explicitly via --menu-col/--menu-row: the first splitAt
+   items fill the left column, the rest the right — so the split
+   point can be chosen by measured height (any split, not just a
+   midpoint), items never split or reorder (reading order is down
+   the left column, then the right), and rows align across the
+   gutter. Below 768px the list collapses to a single column — the
+   media query overrides both the grid shape and the per-item
+   placement, so no inline var can leak into the mobile layout. */
+.listSplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--menu-rows, 3), auto);
+  column-gap: clamp(2rem, 3.5vw, 3.25rem);
+  row-gap: var(--space-5);
+  align-content: start;
+}
+
+.listSplit > .item {
+  grid-column: var(--menu-col);
+  grid-row: var(--menu-row);
+  /* Content-height boxes: rows still size to the taller item (so
+     rows align across the gutter), but nothing stretches — which
+     also keeps the split measurement honest. */
+  align-self: start;
+}
+
+@media (max-width: 767px) {
+  .listSplit {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .listSplit > .item {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
 .item {
   display: flex;
   flex-direction: column;
@@ -167,6 +223,8 @@
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--text-inverse);
+  /* Long names wrap instead of pushing into the price column. */
+  min-width: 0;
 }
 
 .leader {
@@ -187,6 +245,9 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-cream);
   white-space: nowrap;
+  /* Never shrinkable — a long name wraps; the price stays put on the
+     column's right edge. */
+  flex: 0 0 auto;
 }
 
 .priceSep {
@@ -293,7 +354,6 @@
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 899px) {
   .panel {
-    grid-template-columns: 1fr;
     gap: var(--space-8);
   }
 

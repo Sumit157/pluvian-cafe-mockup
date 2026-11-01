@@ -76,12 +76,20 @@ const auditPage = () => {
     const r = el.getBoundingClientRect();
     return { top: +r.top.toFixed(1), right: +r.right.toFixed(1), bottom: +r.bottom.toFixed(1), left: +r.left.toFixed(1) };
   };
-  // Menu grid columns: count columns of the first menu panel grid.
-  const panel = document.querySelector('[class*="panel"]');
-  let menuCols = null;
-  if (panel) {
-    const cs = getComputedStyle(panel);
-    menuCols = cs.gridTemplateColumns.split(' ').length;
+  // Menu item columns: the widest column count rendered by any menu
+  // item list (grid split lists report their template columns; multicol
+  // reports column-count; flex lists fall back to a single column).
+  const lists = document.querySelectorAll('[class*="list"]');
+  let menuCols = 1;
+  for (const list of lists) {
+    const cs = getComputedStyle(list);
+    const cols =
+      cs.display === 'grid'
+        ? cs.gridTemplateColumns.split(' ').length
+        : cs.columnCount === 'none'
+          ? 1
+          : parseInt(cs.columnCount, 10) || 1;
+    if (cols > menuCols) menuCols = cols;
   }
   // Desktop nav overlap: brand right vs first nav link left (desktop
   // nav only — hidden nav reports zero rects, which would be noise).

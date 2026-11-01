@@ -1,4 +1,11 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type RefObject,
+} from 'react';
 import {
   menuGroups,
   type DietaryTag,
@@ -58,12 +65,18 @@ function Price({ item }: { item: MenuItem }) {
   return null;
 }
 
-function Item({ item }: { item: MenuItem }) {
+function Item({
+  item,
+  style,
+}: {
+  item: MenuItem;
+  style?: CSSProperties;
+}) {
   const isVariantList = item.prices.length > 1 && item.prices[0].label !== null;
   const isDualPrice = item.prices.length > 1 && item.prices[0].label === null;
 
   return (
-    <li className={styles.item}>
+    <li className={styles.item} style={style}>
       <div className={styles.itemTop}>
         <span className={styles.itemName}>{item.name}</span>
         <span className={styles.leader} aria-hidden="true" />
@@ -101,7 +114,72 @@ function Item({ item }: { item: MenuItem }) {
   );
 }
 
+/**
+ * Sections with enough items to justify it split their list into two
+ * balanced columns on wide screens (see .listSplit); shorter sections
+ * stay a single column rather than being forced into two.
+ */
+const SPLIT_ITEM_THRESHOLD = 5;
+
+/**
+ * Pick the split point that keeps the two columns' total heights as
+ * close as possible, measured from the heights the items actually
+ * render at (so it adapts to the current width, wrap and variant
+ * lists). useLayoutEffect runs before the browser paints, so the
+ * first visible frame already shows the final arrangement.
+ */
+function useBalancedSplit(count: number, ref: RefObject<HTMLUListElement | null>) {
+  const [splitAt, setSplitAt] = useState(() => Math.ceil(count / 2));
+  useLayoutEffect(() => {
+    const list = ref.current;
+    if (!list) return undefined;
+    const apply = () => {
+      const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+      const heights = Array.from(list.children, (el) =>
+        el.getBoundingClientRect().height,
+      );
+      const n = heights.length;
+      if (n < 2) return;
+      // Model what the grid renders: rows pair left[i] with right[i]
+      // (row height = the taller of the two, plus the row gap), and a
+      // column ends at its last item's content bottom. Choose the
+      // split whose two column bottoms land closest together.
+      const deltaFor = (k: number) => {
+        const rows: number[] = [];
+        for (let j = 0; j < Math.max(k, n - k); j += 1) {
+          rows.push(
+            Math.max(j < k ? heights[j] : 0, j < n - k ? heights[k + j] : 0),
+          );
+        }
+        let left = heights[k - 1];
+        for (let j = 0; j < k - 1; j += 1) left += rows[j] + gap;
+        let right = heights[n - 1];
+        for (let j = 0; j < n - k - 1; j += 1) right += rows[j] + gap;
+        return Math.abs(left - right);
+      };
+      let best = 1;
+      let bestDelta = Number.POSITIVE_INFINITY;
+      for (let k = 1; k < n; k += 1) {
+        const delta = deltaFor(k);
+        if (delta < bestDelta) {
+          bestDelta = delta;
+          best = k;
+        }
+      }
+      setSplitAt(best);
+    };
+    apply();
+    window.addEventListener('resize', apply);
+    return () => window.removeEventListener('resize', apply);
+  }, [count, ref]);
+  return splitAt;
+}
+
 function MenuBlock({ section }: { section: MenuSection }) {
+  const listRef = useRef<HTMLUListElement | null>(null);
+  const splitAt = useBalancedSplit(section.items.length, listRef);
+  const isSplit = section.items.length >= SPLIT_ITEM_THRESHOLD;
+  const listClass = isSplit ? `${styles.list} ${styles.listSplit}` : styles.list;
   return (
     <section className={styles.block} aria-labelledby={`${section.id}-heading`}>
       <header className={styles.blockHead}>
@@ -113,9 +191,37 @@ function MenuBlock({ section }: { section: MenuSection }) {
         )}
       </header>
       {section.note && <p className={styles.note}>{section.note}</p>}
-      <ul className={styles.list}>
-        {section.items.map((item) => (
-          <Item key={item.id} item={item} />
+      <ul
+        ref={listRef}
+        className={listClass}
+        style={
+          isSplit
+            ? ({
+                // Rows must cover the longer side of the split, or the
+                // shorter column's items would collide with the longer
+                // one's placement.
+                '--menu-rows': Math.max(
+                  splitAt,
+                  section.items.length - splitAt,
+                ),
+              } as CSSProperties)
+            : undefined
+        }
+      >
+        {section.items.map((item, index) => (
+          <Item
+            key={item.id}
+            item={item}
+            style={
+              isSplit
+                ? ({
+                    '--menu-col': index < splitAt ? 1 : 2,
+                    '--menu-row':
+                      (index < splitAt ? index : index - splitAt) + 1,
+                  } as CSSProperties)
+                : undefined
+            }
+          />
         ))}
       </ul>
     </section>
@@ -125,9 +231,28 @@ function MenuBlock({ section }: { section: MenuSection }) {
 export function MenuSection() {
   const [activeId, setActiveId] = useState(menuGroups[0].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tablistRef = useRef<HTMLDivElement | null>(null);
 
   const activeIndex = menuGroups.findIndex((group) => group.id === activeId);
   const activeGroup = menuGroups[activeIndex];
+
+  /**
+   * After a category switch, settle the menu into a comfortable viewing
+   * position: the tab strip rests just under the sticky header, so the
+   * category's items fill the viewport below it. No explicit scroll
+   * behaviour is passed — html { scroll-behavior } provides smooth
+   * scrolling, and the global prefers-reduced-motion override switches
+   * it to instant.
+   */
+  const scrollToMenu = () => {
+    const tablist = tablistRef.current;
+    if (!tablist) return;
+    const header = document.querySelector('header');
+    const headerH = header?.getBoundingClientRect().height ?? 72;
+    const top =
+      tablist.getBoundingClientRect().top + window.scrollY - headerH - 16;
+    window.scrollTo(0, Math.max(0, top));
+  };
 
   const focusTab = (index: number) => {
     setActiveId(menuGroups[index].id);
@@ -174,6 +299,7 @@ export function MenuSection() {
         </header>
 
         <div
+          ref={tablistRef}
           className={styles.tablist}
           role="tablist"
           aria-label="Menu categories"
@@ -192,7 +318,10 @@ export function MenuSection() {
               aria-selected={group.id === activeId}
               aria-controls={`menu-panel-${group.id}`}
               tabIndex={group.id === activeId ? 0 : -1}
-              onClick={() => setActiveId(group.id)}
+              onClick={() => {
+                setActiveId(group.id);
+                scrollToMenu();
+              }}
             >
               {group.label}
             </button>
@@ -200,6 +329,7 @@ export function MenuSection() {
         </div>
 
         <div
+          key={activeGroup.id}
           id={`menu-panel-${activeGroup.id}`}
           role="tabpanel"
           aria-labelledby={`menu-tab-${activeGroup.id}`}
