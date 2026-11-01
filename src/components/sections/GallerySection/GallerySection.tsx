@@ -1,5 +1,4 @@
 import { GalleryGrid } from '../GalleryGrid/GalleryGrid';
-import { RIGHTS_NOTE } from '../../../data/gallery';
 import styles from './GallerySection.module.css';
 
 /**
@@ -9,10 +8,6 @@ import styles from './GallerySection.module.css';
  * alternates (paper hero → cream story → dark menu → paper gallery → dark
  * footer). Presents real photography of the food and space — no invented
  * captions, dish names or claims; the photos speak for themselves.
- *
- * Rights are unconfirmed, so a short, honest note appears below the grid
- * (null-protocol — the photos are development-only until the owner grants
- * permission or supplies originals).
  *
  * Mobile: the grid becomes a horizontally swipe-friendly rail with
  * scroll-snap (docs/03) — see GalleryGrid.module.css for the column
@@ -35,8 +30,6 @@ export function GallerySection() {
         </header>
 
         <GalleryGrid />
-
-        <p className={styles.rights}>{RIGHTS_NOTE}</p>
       </div>
     </section>
   );

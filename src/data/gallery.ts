@@ -42,10 +42,6 @@ export type GalleryItem = {
   section: 'gallery';
 };
 
-/** Rights note surfaced on every development-only photo. */
-export const RIGHTS_NOTE =
-  'Development-only photography from The Pluvian’s Google Maps listing — rights unconfirmed, pending owner permission or replacement.';
-
 const dev = 'development only — rights unconfirmed';
 
 export const galleryItems: GalleryItem[] = [
