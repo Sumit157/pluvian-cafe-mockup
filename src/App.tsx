@@ -4,11 +4,11 @@ import { HeroSection } from './components/sections/HeroSection/HeroSection';
 import { StorySection } from './components/sections/StorySection/StorySection';
 import { MenuSection } from './components/sections/MenuSection/MenuSection';
 import { GallerySection } from './components/sections/GallerySection/GallerySection';
+import { VisitSection } from './components/sections/VisitSection/VisitSection';
 
 /**
  * The Pluvian — application shell.
- * Sections (visit, FAQ) replace the placeholder
- * content in Phases 7–8.
+ * The FAQ section replaces placeholder content in Phase 8.
  */
 export default function App() {
   return (
@@ -22,6 +22,7 @@ export default function App() {
         <StorySection />
         <MenuSection />
         <GallerySection />
+        <VisitSection />
       </main>
       <SiteFooter />
     </>
