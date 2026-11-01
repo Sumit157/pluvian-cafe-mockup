@@ -4,6 +4,8 @@
    spans + aspect ratios so the eye moves diagonally down the
    page rather than reading a uniform contact sheet.
    Mobile: single swipe-friendly column (full-bleed to gutters).
+   Each frame is a button that opens the accessible lightbox
+   (docs/12 Phase 4).
    ═══════════════════════════════════════════════════════════════ */
 
 .grid {
@@ -19,10 +21,58 @@
 
 .frame {
   position: relative;
+  display: block;
   width: 100%;
+  /* Button reset — the frame is the lightbox trigger. */
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
   overflow: hidden;
   border-radius: var(--radius-lg, 12px);
   background-color: var(--color-cream);
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+
+/* Decorative expand affordance — appears on hover/focus; the
+   button's accessible name comes from the image alt. */
+.expand {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(251, 248, 241, 0.92);
+  color: var(--color-forest);
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.frame:hover .expand,
+.frame:focus-visible .expand {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .expand {
+    /* No hover on touch — keep the affordance visible. */
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .img {
@@ -173,13 +223,19 @@
   }
 }
 
-/* Honour reduced-motion: drop the hover zoom. */
+/* Honour reduced-motion: drop the hover zoom and the expand
+   affordance's rise. */
 @media (prefers-reduced-motion: reduce) {
   .img {
     transition: none;
   }
 
   .item:hover .img {
+    transform: none;
+  }
+
+  .expand {
+    transition: none;
     transform: none;
   }
 }
