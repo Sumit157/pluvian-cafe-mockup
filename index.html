@@ -10,6 +10,57 @@
       name="description"
       content="The Pluvian is a café and restaurant in Kothrud, Pune. Explore the food, view photos of the space and find directions."
     />
+
+    <!-- ── Open Graph / Twitter (docs/11) ──────────────────────
+         Text-only cards for now: og:url/canonical await the
+         production domain, and og:image awaits an owner-approved
+         hero photo (current photos are development-only — see
+         public/images/pluvian/README.md). Neither is stubbed with
+         placeholders (null-protocol). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Pluvian" />
+    <meta property="og:locale" content="en_IN" />
+    <meta
+      property="og:title"
+      content="The Pluvian — Café &amp; Restaurant in Kothrud, Pune"
+    />
+    <meta
+      property="og:description"
+      content="The Pluvian is a café and restaurant in Kothrud, Pune. Explore the food, view photos of the space and find directions."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="The Pluvian — Café &amp; Restaurant in Kothrud, Pune"
+    />
+    <meta
+      name="twitter:description"
+      content="The Pluvian is a café and restaurant in Kothrud, Pune. Explore the food, view photos of the space and find directions."
+    />
+
+    <!-- ── Structured data (docs/11: LocalBusiness/Restaurant) ──
+         VERIFIED FACTS ONLY (null-protocol): name, café+restaurant
+         type, Kothrud/Pune/Maharashtra/India area, owner-supplied
+         Maps link. No street address, phone, email, opening hours,
+         price range or menu URL yet — those fields are `null` in
+         src/data/site.ts and are omitted here until the owners
+         verify them. scripts/launch-qa.mjs asserts this block stays
+         in sync with site.ts and free of unverified fields. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "The Pluvian",
+        "description": "The Pluvian is a café and restaurant in Kothrud, Pune. Explore the food, view photos of the space and find directions.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "hasMap": "https://maps.app.goo.gl/9cTwhUUK7sf2EhNE9"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

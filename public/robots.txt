@@ -1,0 +1,10 @@
+# The Pluvian — crawler rules (docs/11: "XML sitemap and robots
+# rules at launch").
+User-agent: *
+Allow: /
+
+# The Sitemap line is intentionally not added yet: it requires an
+# absolute URL on the confirmed production domain, and public/
+# sitemap.xml cannot be generated until the domain is known
+# (docs/14 open question). Add both together at launch:
+#   Sitemap: https://<confirmed-domain>/sitemap.xml
