@@ -13,7 +13,7 @@ export function MenuQr() {
       await navigator.clipboard.writeText(url);
       setMessage('Menu link copied.');
     } catch {
-      setMessage('Copy the menu link below.');
+      setMessage('Select and copy the share URL below.');
     }
   };
   const download = () => {
@@ -26,12 +26,13 @@ export function MenuQr() {
   return <details className={styles.details}>
     <summary><QrCode size={18} aria-hidden="true"/> Scan or share our menu</summary>
     <div className={styles.content}>
-      <div className={styles.qr}><QRCodeCanvas ref={qr} value={url} size={512} marginSize={4} level="M" title="QR code for The Pluvian digital menu" /></div>
+      <div className={styles.qr}><QRCodeCanvas ref={qr} value={url} size={512} style={{ width: '100%', height: '100%' }} marginSize={4} level="M" title="QR code for The Pluvian digital menu" /></div>
       <div className={styles.copy}>
         <h3>Our menu, on your phone.</h3>
         <p>Scan the QR code to open the digital menu or share the link with friends.</p>
-        <a href={url} className={styles.url}>{url}</a>
+        <p className={styles.url}>Share URL: <span>{url}</span></p>
         <div className={styles.actions}>
+          <a href="#menu" className={styles.button}>Open menu</a>
           <button className={styles.button} type="button" onClick={download}><Download size={16} aria-hidden="true"/> Download QR</button>
           <button className={styles.button} type="button" onClick={copy}><Link2 size={16} aria-hidden="true"/> Copy link</button>
         </div>

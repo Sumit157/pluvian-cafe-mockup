@@ -31,7 +31,18 @@ try {
   await page.getByText('Saffron Tres Leches', {exact:true}).last().waitFor();
   await page.getByText('Scan or share our menu').click();
   await page.locator('canvas').waitFor();
-  assert.equal(await page.getByRole('link',{name:'https://pluvian-cafe-mockup.vercel.app/#menu'}).getAttribute('href'), 'https://pluvian-cafe-mockup.vercel.app/#menu');
+  await page.getByText('https://pluvian-cafe-mockup.vercel.app/#menu', {exact:true}).waitFor();
+  assert.equal(await page.getByRole('link',{name:'Open menu'}).getAttribute('href'), '#menu');
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({width,height:844});
+    const canvas = await page.locator('canvas').boundingBox();
+    assert.ok(canvas && Math.abs(canvas.width-canvas.height) < 1 && canvas.width >= 145, `QR square at ${width}: ${JSON.stringify(canvas)}`);
+    const pixels = await page.locator('canvas').evaluate(c => [c.width, c.height]);
+    assert.equal(pixels[0], pixels[1], 'QR bitmap is square');
+  }
+  await page.getByRole('link',{name:'Open menu'}).click();
+  assert.equal(new URL(page.url()).hash, '#menu');
+  assert.equal(new URL(page.url()).origin, new URL(base).origin);
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button',{name:'Download QR'}).click();
   const download = await downloadPromise;
@@ -47,8 +58,14 @@ try {
   if (process.env.SCREENSHOT_DIR) await page.screenshot({path:process.env.SCREENSHOT_DIR+'/desktop.png', fullPage:true});
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({width,height:844});
+    await page.goto(new URL('#menu', base).href);
     await page.reload();
     await page.locator('h1').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.clock.runFor(200);
+    const menuTop = await page.locator('#menu').evaluate(el => el.getBoundingClientRect().top);
+    const headerBottom = await page.locator('header').first().evaluate(el => el.getBoundingClientRect().bottom);
+    assert.ok(Math.abs(menuTop-headerBottom) < 12, `Deep link aligns below header at ${width}: ${menuTop}, ${headerBottom}`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1), `Overflow at ${width}`);
     if (width === 390 && process.env.SCREENSHOT_DIR) {
       await page.evaluate(async () => {
@@ -60,5 +77,5 @@ try {
     }
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: open/closed boundaries, Thursday closure, search, filters, tabs, QR download, responsive widths, no page errors.');
+  console.log('PASS: open/closed boundaries, Thursday closure, search, filters, tabs, square QR display, same-page link, deep-link alignment, QR download, responsive widths, no page errors.');
 } finally { await browser.close(); }
