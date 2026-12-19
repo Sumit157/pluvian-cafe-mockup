@@ -24,8 +24,7 @@ export function GallerySection() {
             The food, the room, the light.
           </h2>
           <p className={styles.lede}>
-            A few frames from around The Pluvian — plates coming out of the
-            kitchen and quiet corners of the room, just as they are.
+            A taste of the food, the tables and the little details that make a visit to The Pluvian.
           </p>
         </header>
 

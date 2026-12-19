@@ -20,7 +20,8 @@ export type BusinessProfile = {
   address: string | null;
   phone: string | null;
   email: string | null;
-  openingHours: string | null;
+  openingHours: Record<number, { opens: string; closes: string } | null> | null;
+  websiteUrl: string;
   socials: {
     instagram: string | null;
     facebook: string | null;
@@ -42,7 +43,17 @@ export const site: BusinessProfile = {
   address: null,
   phone: null,
   email: null,
-  openingHours: null,
+  // Owner/user-confirmed weekly hours; weekdays use Sun=0 … Sat=6.
+  openingHours: {
+    0: { opens: '09:00', closes: '22:00' },
+    1: { opens: '09:00', closes: '22:00' },
+    2: { opens: '09:00', closes: '22:00' },
+    3: { opens: '09:00', closes: '22:00' },
+    4: null,
+    5: { opens: '09:00', closes: '22:00' },
+    6: { opens: '09:00', closes: '22:00' },
+  },
+  websiteUrl: 'https://pluvian-cafe-mockup.vercel.app/',
   socials: {
     instagram: null,
     facebook: null,

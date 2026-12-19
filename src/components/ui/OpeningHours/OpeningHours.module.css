@@ -1,0 +1,9 @@
+.hours { display:grid;gap:.75rem;width:100%; }
+.hours h3 { font-size:1.3rem; }
+.status { display:flex;align-items:center;gap:.45rem;font-size:.875rem;font-weight:600;color:var(--color-cocoa); }
+.status[data-open=true]{color:var(--color-forest);}
+.schedule { display:grid;gap:.3rem;font-size:.875rem; }
+.schedule div { display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0; }
+.schedule dd { margin:0; white-space:nowrap; }
+.today { font-weight:700; color:var(--color-forest); }
+.note { font-size:.75rem;color:var(--color-muted); }

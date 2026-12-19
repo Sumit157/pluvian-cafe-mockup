@@ -12,6 +12,8 @@ import {
   type MenuItem,
   type MenuSection,
 } from '../../../data/menu';
+import { Search } from 'lucide-react';
+import { MenuQr } from '../../ui/MenuQr/MenuQr';
 import styles from './MenuSection.module.css';
 
 /**
@@ -230,11 +232,33 @@ function MenuBlock({ section }: { section: MenuSection }) {
 
 export function MenuSection() {
   const [activeId, setActiveId] = useState(menuGroups[0].id);
+  const [query, setQuery] = useState('');
+  const [diet, setDiet] = useState('all');
+  const [budget, setBudget] = useState('all');
+  const groups = [{ id: 'all', label: 'All', sections: menuGroups.flatMap(g => g.sections) }, ...menuGroups];
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const tablistRef = useRef<HTMLDivElement | null>(null);
 
-  const activeIndex = menuGroups.findIndex((group) => group.id === activeId);
-  const activeGroup = menuGroups[activeIndex];
+  const activeIndex = groups.findIndex((group) => group.id === activeId);
+  const activeGroup = groups[activeIndex];
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (item: MenuItem, section: MenuSection) => {
+    const searchable = [item.name, item.description, section.name, ...item.prices.map(p => p.label)].join(' ').toLowerCase();
+    if (!terms.every(term => searchable.includes(term))) return false;
+    // Printed tags may include both chicken and veg options; exclude mixed
+    // dishes from plant-based results until individual variants are verified.
+    const animal = item.tags.some(tag => ['chicken', 'fish', 'egg'].includes(tag));
+    if (diet === 'veg' && (animal || !item.tags.some(tag => tag === 'veg' || tag === 'vegan'))) return false;
+    if (diet === 'vegan' && (animal || item.tags.includes('dairy') || !item.tags.includes('vegan'))) return false;
+    if (diet === 'nonveg' && !animal) return false;
+    if (budget !== 'all' && !item.prices.some(price => price.value <= Number(budget))) return false;
+    return true;
+  };
+  const visibleSections = activeGroup.sections
+    .map(section => ({...section, items: section.items.filter(item => matches(item, section))}))
+    .filter(section => section.items.length);
+  const count = visibleSections.reduce((total, section) => total + section.items.length, 0);
+  const reset = () => { setQuery(''); setDiet('all'); setBudget('all'); setActiveId(menuGroups[0].id); };
 
   /**
    * After a category switch, settle the menu into a comfortable viewing
@@ -255,12 +279,12 @@ export function MenuSection() {
   };
 
   const focusTab = (index: number) => {
-    setActiveId(menuGroups[index].id);
+    setActiveId(groups[index].id);
     tabRefs.current[index]?.focus();
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const last = menuGroups.length - 1;
+    const last = groups.length - 1;
     switch (event.key) {
       case 'ArrowRight':
         event.preventDefault();
@@ -289,15 +313,23 @@ export function MenuSection() {
         <header className={styles.header}>
           <p className="eyebrow">The menu</p>
           <h2 id="menu-heading" className={`display-2 ${styles.heading}`}>
-            Everything on the printed menu, printed here.
+            Find your next favourite.
           </h2>
           <p className={styles.lede}>
-            Coffee first, then plates for the middle of the table — the full
-            line-up below is transcribed exactly as The Pluvian serves it, with
-            prices and the kitchen&apos;s own service windows.
+            From the first sip to the last bite, explore our food and drinks. Search for a favourite or discover something new.
           </p>
         </header>
 
+        <MenuQr />
+        <div className={styles.filters}>
+          <label className={styles.searchLabel}>
+            <span>Search the menu</span>
+            <span className={styles.searchField}><Search size={18} aria-hidden="true" /><input type="search" value={query} placeholder="Try pizza, coffee or chocolate" onChange={event => {setQuery(event.target.value); setActiveId('all');}} /></span>
+          </label>
+          <label><span>Dietary preference</span><select value={diet} onChange={event => {setDiet(event.target.value);setActiveId('all');}}><option value="all">All options</option><option value="veg">Vegetarian</option><option value="vegan">Vegan</option><option value="nonveg">Non-vegetarian</option></select></label>
+          <label><span>Price (per item)</span><select value={budget} onChange={event => {setBudget(event.target.value);setActiveId('all');}}><option value="all">Any price</option><option value="200">Up to ₹200</option><option value="300">Up to ₹300</option><option value="400">Up to ₹400</option><option value="500">Up to ₹500</option><option value="600">Up to ₹600</option></select></label>
+          <button type="button" className={styles.reset} onClick={reset}>Reset filters</button>
+        </div>
         <div
           ref={tablistRef}
           className={styles.tablist}
@@ -305,7 +337,7 @@ export function MenuSection() {
           aria-label="Menu categories"
           onKeyDown={handleKeyDown}
         >
-          {menuGroups.map((group, index) => (
+          {groups.map((group, index) => (
             <button
               key={group.id}
               ref={(element) => {
@@ -316,7 +348,7 @@ export function MenuSection() {
               role="tab"
               className={styles.tab}
               aria-selected={group.id === activeId}
-              aria-controls={`menu-panel-${group.id}`}
+              aria-controls="menu-panel"
               tabIndex={group.id === activeId ? 0 : -1}
               onClick={() => {
                 setActiveId(group.id);
@@ -330,15 +362,17 @@ export function MenuSection() {
 
         <div
           key={activeGroup.id}
-          id={`menu-panel-${activeGroup.id}`}
+          id="menu-panel"
           role="tabpanel"
           aria-labelledby={`menu-tab-${activeGroup.id}`}
           tabIndex={0}
           className={styles.panel}
         >
-          {activeGroup.sections.map((section) => (
+          <p className={styles.resultCount} role="status">{count} {count === 1 ? 'item' : 'items'} found{budget !== 'all' ? ' · At least one option matches your price range' : ''}</p>
+          {visibleSections.map((section) => (
             <MenuBlock key={section.id} section={section} />
           ))}
+          {!count && <div className={styles.empty}><h3>No dishes found</h3><p>Try a different search or adjust your filters.</p><button type="button" className={styles.reset} onClick={reset}>Clear filters</button></div>}
         </div>
 
         <footer className={styles.legend}>
@@ -353,7 +387,7 @@ export function MenuSection() {
             <li>Seeds</li>
           </ul>
           <p className={styles.footnote}>
-            Prices in ₹ and service windows exactly as printed on the menu.
+            Prices in ₹. Please confirm dietary requirements, allergies and availability with our team.
           </p>
         </footer>
       </div>
