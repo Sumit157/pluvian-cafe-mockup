@@ -15,7 +15,7 @@ import { FAQSection } from './components/sections/FAQSection/FAQSection';
  * menu, gallery, visit, FAQ.
  */
 export default function App() {
-  // Vite serves an empty root before React renders. On a fresh QR/shared
+  // Vite serves an empty root before React renders. On a fresh shared
   // URL, the browser may look for #menu before the element exists.
   useEffect(() => {
     const hash = window.location.hash;

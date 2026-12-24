@@ -13,7 +13,6 @@ import {
   type MenuSection,
 } from '../../../data/menu';
 import { Search } from 'lucide-react';
-import { MenuQr } from '../../ui/MenuQr/MenuQr';
 import styles from './MenuSection.module.css';
 
 /**
@@ -320,7 +319,6 @@ export function MenuSection() {
           </p>
         </header>
 
-        <MenuQr />
         <div className={styles.filters}>
           <label className={styles.searchLabel}>
             <span>Search the menu</span>

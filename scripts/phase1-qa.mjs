@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 const base = process.argv[2] ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] } : {});
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.clock.install({ time: new Date('2026-12-19T05:00:00Z') });
@@ -29,26 +29,12 @@ try {
   await page.getByRole('button', {name:'Reset filters'}).click();
   await page.getByRole('tab',{name:'Dolce'}).click();
   await page.getByText('Saffron Tres Leches', {exact:true}).last().waitFor();
-  await page.getByText('Scan or share our menu').click();
-  await page.locator('canvas').waitFor();
-  await page.getByText('https://pluvian-cafe-mockup.vercel.app/#menu', {exact:true}).waitFor();
-  assert.equal(await page.getByRole('link',{name:'Open menu'}).getAttribute('href'), '#menu');
-  for (const width of [390, 768, 1440]) {
-    await page.setViewportSize({width,height:844});
-    const canvas = await page.locator('canvas').boundingBox();
-    assert.ok(canvas && Math.abs(canvas.width-canvas.height) < 1 && canvas.width >= 145, `QR square at ${width}: ${JSON.stringify(canvas)}`);
-    const pixels = await page.locator('canvas').evaluate(c => [c.width, c.height]);
-    assert.equal(pixels[0], pixels[1], 'QR bitmap is square');
-  }
-  await page.getByRole('link',{name:'Open menu'}).click();
+  // The QR feature is deliberately deferred; the menu is browsable directly.
+  assert.equal(await page.getByText('Scan or share our menu').count(), 0);
+  assert.equal(await page.getByRole('button', {name: 'Download QR'}).count(), 0);
+  await page.getByRole('link', {name:'Explore the menu', exact:true}).first().click();
   assert.equal(new URL(page.url()).hash, '#menu');
   assert.equal(new URL(page.url()).origin, new URL(base).origin);
-  const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button',{name:'Download QR'}).click();
-  const download = await downloadPromise;
-  assert.equal(download.suggestedFilename(),'the-pluvian-menu-qr.png');
-  if (process.env.QR_OUTPUT) await download.saveAs(process.env.QR_OUTPUT);
-  await page.getByText('Scan or share our menu').click();
   await page.evaluate(async () => {
     document.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
     await Promise.all(Array.from(document.images, img => img.decode().catch(() => {})));
@@ -77,5 +63,5 @@ try {
     }
   }
   assert.deepEqual(errors, []);
-  console.log('PASS: open/closed boundaries, Thursday closure, search, filters, tabs, square QR display, same-page link, deep-link alignment, QR download, responsive widths, no page errors.');
+  console.log('PASS: open/closed boundaries, Thursday closure, search, filters, tabs, QR panel absent, same-page link, deep-link alignment, responsive widths, no page errors.');
 } finally { await browser.close(); }
