@@ -4,13 +4,10 @@
  * Verifies the head/meta state of index.html (static + as served):
  *  - lang, title, meta description, theme-color, favicon
  *  - Open Graph + Twitter text tags present
- *  - NO canonical / og:url / og:image yet — they require the
- *    confirmed domain and an owner-approved hero image (null-
- *    protocol: no placeholders)
+ *  - Canonical and og:url match confirmed domain; og:image remains absent pending photo approval
  *  - JSON-LD Restaurant schema parses, carries only verified facts,
  *    and stays in sync with src/data/site.ts (drift guard)
- *  - Null-protocol: no telephone / email / openingHours /
- *    priceRange / streetAddress / servesCuisine / menu in the schema
+ *  - Null-protocol: no telephone / email / priceRange / streetAddress / servesCuisine in the schema; confirmed opening hours and menu URL are present
  *  - robots.txt allows crawling; no Sitemap line until the domain
  *    is confirmed
  *  - Served page exposes the same tags; zero console/page errors
@@ -58,10 +55,9 @@ for (const tag of [
 ]) {
   check(html.includes(tag), `<meta ${tag}>`);
 }
-// Deliberately absent until owner inputs exist — placeholders would
-// violate the null-protocol.
-check(!/<link\s+rel="canonical"/.test(html), 'no canonical yet (domain unconfirmed)');
-check(!html.includes('property="og:url"'), 'no og:url yet (domain unconfirmed)');
+// Domain supplied by user; hero rights still awaiting approval.
+check(html.includes('rel="canonical" href="https://pluvian-cafe-mockup.vercel.app/"'), 'canonical matches confirmed URL');
+check(html.includes('property="og:url" content="https://pluvian-cafe-mockup.vercel.app/"'), 'og:url matches confirmed URL');
 check(!html.includes('property="og:image"'), 'no og:image yet (hero rights unconfirmed)');
 
 // ── JSON-LD structured data ───────────────────────────────────────
@@ -105,11 +101,9 @@ if (schema) {
   for (const forbidden of [
     'telephone',
     'email',
-    'openingHours',
     'priceRange',
     'streetAddress',
     'servesCuisine',
-    'menu',
     'aggregateRating',
     'sameAs',
   ]) {
@@ -136,6 +130,9 @@ if (schema) {
     'addressCountry IN maps to site.ts India (ISO 3166-1 alpha-2)',
   );
   check(siteTs.includes(`placeUrl: '${schema.hasMap}'`), 'hasMap matches site.ts');
+  check(siteTs.includes(`websiteUrl: '${schema.url}'`), 'website URL matches site.ts');
+  check(schema.menu === schema.url + '#menu', 'menu URL matches confirmed domain');
+  check(schema.openingHoursSpecification?.opens === '09:00' && schema.openingHoursSpecification?.closes === '22:00' && !schema.openingHoursSpecification?.dayOfWeek.includes('Thursday'), 'opening hours 9 AM–10 PM, excluding Thursday');
 }
 
 // ── robots.txt ────────────────────────────────────────────────────
@@ -150,7 +147,7 @@ check(
 
 // ── Served page ───────────────────────────────────────────────────
 console.log('\n── Served page ──');
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] } : {});
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));

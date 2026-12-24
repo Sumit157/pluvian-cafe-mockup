@@ -1,26 +1,6 @@
 import { site } from './site';
 
-/**
- * Phase 8 — FAQ data.
- *
- * docs/06 requires each entry to carry: question · approved answer ·
- * source/owner confirmation. No owner-approved answers were supplied
- * with the handoff, so every answer below is written ONLY from facts
- * already verified elsewhere on the site:
- *   - business type (café + restaurant) and location (Kothrud, Pune,
- *     Maharashtra, India) — owner-supplied Google Maps listing;
- *   - menu categories, dietary icons and prices — the printed menu
- *     transcribed verbatim in data/menu.ts (Phase 5).
- * Questions we cannot answer from verified facts (hours, phone,
- * email, bookings, delivery, parking, Wi-Fi…) are answered by
- * pointing at the one owner-managed source that exists — the Maps
- * listing — or are not asked at all. Nothing is invented.
- *
- * `source` records the provenance of each answer; it is not rendered.
- * Owner sign-off on the wording is still pending (flagged in the
- * Phase 8 completion report).
- */
-
+/** Visitor FAQ; weekly hours confirmed by the user, contact fields still pending. */
 export type FaqEntry = {
   id: string;
   question: string;
@@ -38,7 +18,7 @@ export const faq: FaqEntry[] = [
   {
     id: 'location',
     question: 'Where can I find The Pluvian?',
-    answer: `The Pluvian is in ${site.location.area}, ${site.location.city}, ${site.location.state}, ${site.location.country}. For the trip itself, the café’s own Google Maps listing carries directions from wherever you are — kept current at the source.`,
+    answer: `You’ll find us in ${site.location.area}, ${site.location.city}. Get directions using the link below.`,
     link: { label: 'Open in Google Maps', href: site.maps.placeUrl },
     source:
       'Location from the owner-supplied Google Maps listing (verified, data/site.ts). Maps link is the owner-supplied share link.',
@@ -47,7 +27,7 @@ export const faq: FaqEntry[] = [
     id: 'food',
     question: 'What kind of place is it?',
     answer:
-      'A café and restaurant. The printed menu runs from Coffee and Tea & Cold through Breakfast, Toasts & Sharing, Plates & Pizza and Dolce — the whole thing, with prices, is in the Menu section above.',
+      'A café and restaurant for breakfast, coffee, sharing plates, pizza and desserts. Explore our full menu for dishes and prices.',
     source:
       'Café + restaurant identity from the owner-supplied Maps listing; category names transcribed verbatim from the printed menu (data/menu.ts).',
   },
@@ -55,17 +35,17 @@ export const faq: FaqEntry[] = [
     id: 'dietary',
     question: 'Do you have vegetarian or vegan options?',
     answer:
-      'The printed menu carries dietary icons of its own — veg, vegan, dairy and more, exactly as printed. Look for the markers beside each item in the Menu section above.',
+      'Yes. Use the dietary filters in our menu to explore vegetarian and vegan options. Please speak to our team about allergies and individual dietary needs.',
     source:
       'Dietary legend transcribed from the printed menu scans (data/menu.ts). The answer describes the printed markers only — it makes no suitability claim of its own.',
   },
   {
     id: 'hours',
-    question: 'What are your opening hours, and how do I contact you?',
+    question: 'When are you open?',
     answer:
-      'Hours, phone and email aren’t verified with the owners yet, so this site doesn’t show them. The café’s own Google Maps listing is managed at the source and is the best place to check current details before you travel.',
+      'We’re open from 9 AM to 10 PM, Friday to Wednesday, and closed on Thursdays. Holiday hours may vary.',
     link: { label: 'Open in Google Maps', href: site.maps.placeUrl },
     source:
-      'Null-protocol: hours/phone/email are null in data/site.ts; the Maps listing is the only owner-managed source that exists.',
+      'Weekly hours supplied by the project owner/user and configured in data/site.ts.',
   },
 ];

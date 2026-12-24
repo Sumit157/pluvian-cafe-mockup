@@ -1,22 +1,11 @@
 import { ArrowDownRight, MapPin } from 'lucide-react';
 
+import { OpeningHours } from '../../ui/OpeningHours/OpeningHours';
 import { site } from '../../../data/site';
 import { images } from '../../../data/images';
 import styles from './HeroSection.module.css';
 
-/**
- * Phase 3 — Hero.
- *
- * Editorial asymmetric layout: oversized serif headline on cream,
- * brand photograph in a tall frame on the right. Entrance motion is
- * CSS-only (restrained stagger, opacity + small translate) — GSAP is
- * reserved for Phase 9 scroll storytelling.
- *
- * Copy rules: "café & restaurant" and "Kothrud, Pune" are the only
- * verified claims (owner-supplied Google Maps listing). The supporting
- * statement references the printed menu's own section names, which are
- * verified; no invented claims, history or awards.
- */
+/** Homepage introduction, menu access and live opening status. */
 export function HeroSection() {
   return (
     <section className={styles.hero} aria-label="Welcome to The Pluvian">
@@ -26,11 +15,12 @@ export function HeroSection() {
           <h1 className={`display-1 ${styles.title} ${styles.reveal}`}>
             The Pluvian<span className={styles.titleMark} aria-hidden="true">.</span>
           </h1>
+          <p className={styles.tagline}>A little pause in your day.</p>
           <p className={`lede ${styles.lede} ${styles.reveal}`}>
-            Breakfast, café plates, pizza, coffee and dolce in Kothrud, Pune —
-            from the first cortado to the last spoonful of tres leches.
+            Slow mornings, good coffee and plates worth sharing. Make yourself at home at The Pluvian.
           </p>
 
+          <OpeningHours compact />
           <div className={`${styles.actions} ${styles.reveal}`}>
             <a className="btn btn--primary" href="#menu">
               Explore the menu

@@ -2,8 +2,7 @@
    PHASE 7 — VISIT
    Cream band after the paper gallery (surface alternation), with the
    story band's hairline seams. Copy + directions CTA on the left, a
-   quiet location card on the right. Address, phone and hours are
-   unverified and never rendered (null-protocol — data/site.ts).
+   quiet location card on the right, with confirmed weekly hours.
    ═══════════════════════════════════════════════════════════════ */
 
 .visit {
@@ -140,3 +139,5 @@
     max-width: 26rem;
   }
 }
+
+@media(min-width:900px){.card{grid-column:8 / span 5;}}

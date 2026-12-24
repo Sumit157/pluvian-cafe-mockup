@@ -1,19 +1,9 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import { OpeningHours } from '../../ui/OpeningHours/OpeningHours';
 import { site } from '../../../data/site';
 import styles from './VisitSection.module.css';
 
-/**
- * Phase 7 — Visit.
- *
- * NULL-PROTOCOL: street address, phone, email, general opening hours
- * and socials are all unverified (null in data/site.ts) and are
- * therefore not rendered anywhere in this section. What IS verified
- * comes from the owner-supplied Google Maps listing: the café +
- * restaurant identity and the Kothrud, Pune location — plus the
- * listing's own place link, which carries live directions at the
- * source. Printed service windows live with the menu sections that
- * print them; this section never restates them as opening hours.
- */
+/** Directions and user-confirmed weekly opening hours. */
 export function VisitSection() {
   return (
     <section id="visit" className={styles.visit} aria-labelledby="visit-heading">
@@ -24,9 +14,7 @@ export function VisitSection() {
             Find us in Kothrud, Pune.
           </h2>
           <p className={styles.lede}>
-            The Pluvian is a café and restaurant in Kothrud, Pune. For the trip,
-            the place&rsquo;s own Google Maps listing carries directions from
-            wherever you are — kept current at the source.
+            Come by for coffee, a leisurely meal or a sweet finish. Find us in Kothrud and plan your visit with our opening hours.
           </p>
           <div className={styles.actions}>
             <a
@@ -50,6 +38,8 @@ export function VisitSection() {
           <p className={styles.cardCity}>
             {site.location.city}, {site.location.state}, {site.location.country}
           </p>
+          <hr className={styles.rule} />
+          <OpeningHours />
           <a
             className={styles.mapsLink}
             href={site.maps.placeUrl}
